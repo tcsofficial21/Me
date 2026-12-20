@@ -1,30 +1,27 @@
 import { useState } from 'react';
 import {
+  ArrowUpRight,
   Check,
   Copy,
-  ExternalLink,
   FileCode2,
   Folder,
   FolderOpen,
   Github,
   Layers,
-  Lock,
   ShieldCheck,
-  Smartphone,
-  Terminal,
 } from 'lucide-react';
 import {
   Language,
   PROFILE,
   SLIMFILE_ARCH,
-  SLIMFILE_EAS_COMMANDS,
+  SLIMFILE_COMMANDS,
   SLIMFILE_FEATURES,
-  SLIMFILE_QA_COMMANDS,
   SLIMFILE_STACK_ROWS,
   UI_COPY,
 } from '../data/content';
+import { ScrollWords } from './KineticText';
 
-type WorkbenchTab = 'overview' | 'architecture' | 'stack' | 'security';
+type WorkbenchTab = 'overview' | 'architecture' | 'stack';
 
 interface SlimFileWorkbenchProps {
   lang: Language;
@@ -32,20 +29,20 @@ interface SlimFileWorkbenchProps {
 
 export function SlimFileWorkbench({ lang }: SlimFileWorkbenchProps) {
   const [activeTab, setActiveTab] = useState<WorkbenchTab>('overview');
-  const [selectedNodeId, setSelectedNodeId] = useState<string>(SLIMFILE_ARCH[7].id);
-  const [copiedBlock, setCopiedBlock] = useState<'qa' | 'eas' | null>(null);
+  const [selectedNodeId, setSelectedNodeId] = useState<string>(SLIMFILE_ARCH[5].id);
+  const [copied, setCopied] = useState(false);
 
   const copy = UI_COPY[lang].projects;
   const selectedNode =
     SLIMFILE_ARCH.find((node) => node.id === selectedNodeId) ?? SLIMFILE_ARCH[0];
 
-  const handleCopyCommands = async (block: 'qa' | 'eas', commands: string[]) => {
+  const handleCopyCommands = async () => {
     try {
-      await navigator.clipboard.writeText(commands.join('\n'));
-      setCopiedBlock(block);
-      window.setTimeout(() => setCopiedBlock(null), 1800);
+      await navigator.clipboard.writeText(SLIMFILE_COMMANDS.join('\n'));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback ignored if clipboard is unavailable
+      // Ignore clipboard failure
     }
   };
 
@@ -53,50 +50,36 @@ export function SlimFileWorkbench({ lang }: SlimFileWorkbenchProps) {
     <section id="projects" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-cmd">
-            <Terminal size={15} />
-            {copy.sectionPath}
-          </span>
-          <h2 className="section-title">{copy.sectionTitle}</h2>
-          <p className="section-lead">{copy.sectionLead}</p>
+          <span className="section-cmd">{copy.sectionPath}</span>
+          <h2 className="section-title">
+            <ScrollWords text={copy.sectionTitle} />
+          </h2>
         </div>
 
         <article className="workbench">
           <div className="workbench-top">
-            <div className="workbench-badges">
-              <span className="badge badge-emerald">{copy.flagshipBadge}</span>
-              <span className="badge badge-cyan">
-                <Smartphone size={12} />
-                {copy.statusBeta}
-              </span>
-              <span className="badge badge-amber">
-                <Lock size={12} />
-                {copy.privateBadge}
-              </span>
-              <span className="badge">com.mainswift.slimfile</span>
-            </div>
-
             <div className="workbench-headline-row">
               <div className="workbench-title-group">
-                <h3 className="workbench-title">
+                <div className="workbench-title-line">
                   <span className="slimfile-mark" aria-hidden="true">
-                    <Layers size={20} />
+                    <Layers size={18} />
                   </span>
-                  SlimFile
-                </h3>
-                <p className="workbench-tagline">{copy.slimfileTagline}</p>
-                <p className="workbench-desc">{copy.slimfileDescription}</p>
+                  <h3 className="workbench-title">SlimFile</h3>
+                  <span className="badge badge-emerald">{copy.localBadge}</span>
+                  <span className="badge badge-cyan">{copy.statusBeta}</span>
+                </div>
+                <p className="workbench-desc">{copy.slimfileTagline}</p>
               </div>
 
               <a
                 href={PROFILE.slimfilePrivacyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-secondary"
+                className="btn btn-ghost"
               >
-                <ShieldCheck size={16} />
+                <ShieldCheck size={15} />
                 {copy.privacyLinkLabel}
-                <ExternalLink size={14} />
+                <ArrowUpRight size={14} />
               </a>
             </div>
 
@@ -110,13 +93,12 @@ export function SlimFileWorkbench({ lang }: SlimFileWorkbenchProps) {
             </div>
           </div>
 
-          <div className="workbench-tabs" role="tablist" aria-label="SlimFile engineering details">
+          <div className="workbench-tabs" role="tablist" aria-label="SlimFile details">
             {(
               [
                 ['overview', copy.tabs.overview],
                 ['architecture', copy.tabs.architecture],
                 ['stack', copy.tabs.stack],
-                ['security', copy.tabs.security],
               ] as [WorkbenchTab, string][]
             ).map(([key, label]) => (
               <button
@@ -140,71 +122,58 @@ export function SlimFileWorkbench({ lang }: SlimFileWorkbenchProps) {
                     <span className="feature-code">{feature.code}</span>
                     <h4 className="feature-title">{feature.title[lang]}</h4>
                     <p className="feature-summary">{feature.summary[lang]}</p>
-                    <div className="tag-row">
-                      {feature.metrics[lang].map((item) => (
-                        <span key={item} className="tag">
-                          {item}
-                        </span>
-                      ))}
-                    </div>
                   </div>
                 ))}
               </div>
             )}
 
             {activeTab === 'architecture' && (
-              <div>
-                <p className="arch-hint">{copy.archHint}</p>
-                <div className="arch-layout">
-                  <div className="arch-tree" role="listbox" aria-label="SlimFile directory tree">
-                    {SLIMFILE_ARCH.map((node) => {
-                      const isActive = node.id === selectedNode.id;
-                      return (
-                        <button
-                          key={node.id}
-                          type="button"
-                          role="option"
-                          aria-selected={isActive}
-                          className={`arch-node-btn ${isActive ? 'active' : ''}`}
-                          style={{ paddingLeft: node.depth === 1 ? '24px' : '10px' }}
-                          onClick={() => setSelectedNodeId(node.id)}
-                        >
-                          <span className="arch-node-left">
-                            {node.kind === 'folder' ? (
-                              isActive ? (
-                                <FolderOpen size={15} />
-                              ) : (
-                                <Folder size={15} />
-                              )
+              <div className="arch-layout">
+                <div className="arch-tree" role="listbox" aria-label="SlimFile directory tree">
+                  {SLIMFILE_ARCH.map((node) => {
+                    const isActive = node.id === selectedNode.id;
+                    return (
+                      <button
+                        key={node.id}
+                        type="button"
+                        role="option"
+                        aria-selected={isActive}
+                        className={`arch-node-btn ${isActive ? 'active' : ''}`}
+                        style={{ paddingLeft: node.depth === 1 ? '22px' : '10px' }}
+                        onClick={() => setSelectedNodeId(node.id)}
+                      >
+                        <span className="arch-node-left">
+                          {node.kind === 'folder' ? (
+                            isActive ? (
+                              <FolderOpen size={14} />
                             ) : (
-                              <FileCode2 size={15} />
-                            )}
-                            <span>{node.name}</span>
-                          </span>
-                          <span className="arch-node-tag">{node.tag}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                              <Folder size={14} />
+                            )
+                          ) : (
+                            <FileCode2 size={14} />
+                          )}
+                          <span>{node.name}</span>
+                        </span>
+                        <span className="arch-node-tag">{node.tag}</span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-                  <div className="arch-inspector">
-                    <span className="inspector-label">{copy.archSelectedLabel}</span>
-                    <h4 className="inspector-path">{selectedNode.path}</h4>
-                    <p className="inspector-summary">{selectedNode.summary[lang]}</p>
+                <div className="arch-inspector">
+                  <span className="inspector-label">{copy.archSelectedLabel}</span>
+                  <h4 className="inspector-path">{selectedNode.path}</h4>
+                  <p className="inspector-summary">{selectedNode.summary[lang]}</p>
 
-                    {selectedNode.items && (
-                      <>
-                        <span className="inspector-list-title">{copy.archIncludesLabel}</span>
-                        <div className="inspector-chips">
-                          {selectedNode.items.map((item) => (
-                            <span key={item} className="tag">
-                              {item}
-                            </span>
-                          ))}
-                        </div>
-                      </>
-                    )}
-                  </div>
+                  {selectedNode.items && (
+                    <div className="inspector-chips">
+                      {selectedNode.items.map((item) => (
+                        <span key={item} className="tag">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -224,120 +193,36 @@ export function SlimFileWorkbench({ lang }: SlimFileWorkbenchProps) {
                   </table>
                 </div>
 
-                <div className="commands-grid">
-                  <div className="cmd-box">
-                    <div className="cmd-box-head">
-                      <span className="cmd-box-title">{copy.qaTitle}</span>
-                      <button
-                        type="button"
-                        className="cmd-copy-btn"
-                        onClick={() => handleCopyCommands('qa', SLIMFILE_QA_COMMANDS)}
-                      >
-                        {copiedBlock === 'qa' ? <Check size={12} /> : <Copy size={12} />}
-                        {copiedBlock === 'qa' ? copy.copiedCmd : copy.copyCmd}
-                      </button>
-                    </div>
-                    <pre className="cmd-code">
-                      {SLIMFILE_QA_COMMANDS.map((cmd) => `$ ${cmd}`).join('\n')}
-                    </pre>
+                <div className="cmd-box">
+                  <div className="cmd-box-head">
+                    <span className="cmd-box-title">{copy.qaLabel}</span>
+                    <button type="button" className="cmd-copy-btn" onClick={handleCopyCommands}>
+                      {copied ? <Check size={12} /> : <Copy size={12} />}
+                      {copied ? copy.copiedCmd : copy.copyCmd}
+                    </button>
                   </div>
-
-                  <div className="cmd-box">
-                    <div className="cmd-box-head">
-                      <span className="cmd-box-title">{copy.easTitle}</span>
-                      <button
-                        type="button"
-                        className="cmd-copy-btn"
-                        onClick={() => handleCopyCommands('eas', SLIMFILE_EAS_COMMANDS)}
-                      >
-                        {copiedBlock === 'eas' ? <Check size={12} /> : <Copy size={12} />}
-                        {copiedBlock === 'eas' ? copy.copiedCmd : copy.copyCmd}
-                      </button>
-                    </div>
-                    <pre className="cmd-code">
-                      {SLIMFILE_EAS_COMMANDS.map((cmd) => `$ ${cmd}`).join('\n')}
-                    </pre>
-                  </div>
+                  <pre className="cmd-code">
+                    {SLIMFILE_COMMANDS.map((cmd) => `$ ${cmd}`).join('\n')}
+                  </pre>
                 </div>
-              </div>
-            )}
-
-            {activeTab === 'security' && (
-              <div>
-                <div className="security-grid">
-                  {copy.securityPillars.map((pillar) => (
-                    <div key={pillar.title} className="security-card">
-                      <div className="security-card-head">
-                        <ShieldCheck size={16} />
-                        <span>{pillar.title}</span>
-                      </div>
-                      <p>{pillar.detail}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <a
-                  href={PROFILE.slimfilePrivacyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary"
-                >
-                  {copy.privacyLinkLabel}
-                  <ExternalLink size={15} />
-                </a>
               </div>
             )}
           </div>
         </article>
 
-        <div className="secondary-projects">
-          <article className="subproject-card">
-            <div className="workbench-badges">
-              <span className="badge badge-emerald">{copy.secondaryRepoBadge}</span>
-              <span className="badge">HTML · CSS</span>
-            </div>
-            <h3 className="subproject-title">{copy.secondaryTitle}</h3>
-            <p className="subproject-desc">{copy.secondaryDesc}</p>
-            <div className="subproject-links">
-              <a
-                href={PROFILE.slimfilePrivacyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                {copy.secondaryLive}
-                <ExternalLink size={14} />
-              </a>
-              <a
-                href={PROFILE.slimfileRepoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-ghost"
-              >
-                <Github size={15} />
-                {copy.secondarySource}
-              </a>
-            </div>
-          </article>
-
-          <article className="subproject-card">
-            <div className="workbench-badges">
-              <span className="badge badge-amber">
-                <Lock size={12} />
-                {copy.privateBadge}
-              </span>
-              <span className="badge">C++ · Python · AI</span>
-            </div>
-            <h3 className="subproject-title">{copy.roadmapTitle}</h3>
-            <p className="subproject-desc">{copy.roadmapDesc}</p>
-            <div className="tag-row">
-              <span className="tag">UCSUR · 5.º Ciclo</span>
-              <span className="tag">C++</span>
-              <span className="tag">Python</span>
-              <span className="tag">Google Workspace</span>
-            </div>
-          </article>
-        </div>
+        <a
+          href={PROFILE.slimfileRepoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="repo-strip"
+        >
+          <span className="repo-strip-left">
+            <Github size={15} />
+            <strong>{copy.publicRepoLabel}</strong>
+            <span className="repo-strip-desc">{copy.publicRepoDesc}</span>
+          </span>
+          <ArrowUpRight size={15} />
+        </a>
       </div>
     </section>
   );

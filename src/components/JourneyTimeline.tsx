@@ -1,5 +1,5 @@
-import { GitCommitHorizontal, Terminal } from 'lucide-react';
 import { Language, TIMELINE_COMMITS, UI_COPY } from '../data/content';
+import { ScrollWords } from './KineticText';
 
 interface JourneyTimelineProps {
   lang: Language;
@@ -12,12 +12,10 @@ export function JourneyTimeline({ lang }: JourneyTimelineProps) {
     <section id="journey" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-cmd">
-            <Terminal size={15} />
-            {copy.sectionPath}
-          </span>
-          <h2 className="section-title">{copy.sectionTitle}</h2>
-          <p className="section-lead">{copy.sectionLead}</p>
+          <span className="section-cmd">{copy.sectionPath}</span>
+          <h2 className="section-title">
+            <ScrollWords text={copy.sectionTitle} />
+          </h2>
         </div>
 
         <div className="git-timeline">
@@ -26,26 +24,17 @@ export function JourneyTimeline({ lang }: JourneyTimelineProps) {
               <span className="git-node" aria-hidden="true" />
               <div className="git-card">
                 <div className="git-meta">
-                  <span className="git-hash">
-                    <GitCommitHorizontal
-                      size={14}
-                      style={{ verticalAlign: '-2px', marginRight: '4px' }}
-                    />
-                    {commit.hash}
-                  </span>
+                  <span className="git-hash">{commit.hash}</span>
                   {commit.branch && <span className="git-branch">{commit.branch}</span>}
                   <span className="git-date">{commit.date[lang]}</span>
                 </div>
 
-                <h3 className="git-title">{commit.title[lang]}</h3>
-                <p className="git-org">{commit.org[lang]}</p>
-                <p className="git-summary">{commit.summary[lang]}</p>
+                <div className="git-heading-row">
+                  <h3 className="git-title">{commit.title[lang]}</h3>
+                  <span className="git-org">{commit.org[lang]}</span>
+                </div>
 
-                <ul className="git-highlights">
-                  {commit.highlights[lang].map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                <p className="git-summary">{commit.summary[lang]}</p>
               </div>
             </article>
           ))}

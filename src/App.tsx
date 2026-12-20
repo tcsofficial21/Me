@@ -1,20 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  ArrowDownRight,
-  Check,
-  Copy,
-  Github,
-  GraduationCap,
-  Linkedin,
-  MapPin,
-  Smartphone,
-} from 'lucide-react';
+import { ArrowDownRight, Check, Copy, Github, Linkedin } from 'lucide-react';
 import { Header } from './components/Header';
 import { InteractiveTerminal } from './components/InteractiveTerminal';
 import { SlimFileWorkbench } from './components/SlimFileWorkbench';
 import { SkillsMatrix } from './components/SkillsMatrix';
 import { JourneyTimeline } from './components/JourneyTimeline';
 import { ContactSection } from './components/ContactSection';
+import { SplitLetters, TypewriterRoles } from './components/KineticText';
 import { Language, PROFILE, UI_COPY } from './data/content';
 
 const STORAGE_KEY = 'paul-portfolio-lang';
@@ -40,8 +32,8 @@ export function App() {
     document.documentElement.lang = lang;
     document.title =
       lang === 'es'
-        ? 'Paul Cespedes — Ing. de Software & Desarrollador Mobile'
-        : 'Paul Cespedes — Software Engineer & Mobile Developer';
+        ? 'Paul Cespedes — Ing. de Software & Mobile Dev'
+        : 'Paul Cespedes — Software Eng. & Mobile Dev';
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {
@@ -53,7 +45,7 @@ export function App() {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setEmailCopied(true);
-      window.setTimeout(() => setEmailCopied(false), 2000);
+      window.setTimeout(() => setEmailCopied(false), 1800);
     } catch {
       window.location.href = `mailto:${PROFILE.email}`;
     }
@@ -67,11 +59,6 @@ export function App() {
         <section className="hero">
           <div className="container hero-grid">
             <div className="hero-identity">
-              <div className="status-pill">
-                <span className="status-dot" aria-hidden="true" />
-                <span>{copy.statusBadge}</span>
-              </div>
-
               <div className="hero-profile-row">
                 {!avatarFailed ? (
                   <div className="hero-avatar-frame">
@@ -79,8 +66,8 @@ export function App() {
                       src={PROFILE.avatarUrl}
                       alt={PROFILE.name}
                       className="hero-avatar"
-                      width={82}
-                      height={82}
+                      width={80}
+                      height={80}
                       loading="eager"
                       decoding="async"
                       onError={() => setAvatarFailed(true)}
@@ -88,78 +75,70 @@ export function App() {
                     <span className="hero-avatar-online" aria-hidden="true" />
                   </div>
                 ) : (
-                  <div
-                    className="hero-avatar hero-avatar-fallback"
-                    aria-hidden="true"
-                  >
+                  <div className="hero-avatar-fallback" aria-hidden="true">
                     PC
                   </div>
                 )}
-                <div>
-                  <p className="hero-eyebrow">{copy.hero.eyebrow}</p>
-                  <h1 className="hero-name">{PROFILE.name}</h1>
+
+                <div className="hero-title-stack">
+                  <span className="status-pill">
+                    <span className="status-dot" aria-hidden="true" />
+                    <span>{copy.hero.pill}</span>
+                  </span>
+                  <h1 className="hero-name">
+                    <SplitLetters text={PROFILE.name} stepMs={34} />
+                  </h1>
                 </div>
               </div>
 
-              <p className="hero-role">{copy.hero.role}</p>
-              <p className="hero-lead">{copy.hero.lead}</p>
+              <p className="hero-role">
+                <TypewriterRoles phrases={copy.hero.roles} />
+              </p>
 
-              <div className="hero-meta-grid">
-                <span className="meta-chip">
-                  <MapPin size={14} />
-                  {copy.hero.metaLocation}
-                </span>
-                <span className="meta-chip">
-                  <GraduationCap size={14} />
-                  {copy.hero.metaEducation}
-                </span>
-                <span className="meta-chip">
-                  <Smartphone size={14} />
-                  {copy.hero.metaFocus}
-                </span>
-              </div>
+              <p className="hero-lead">{copy.hero.lead}</p>
 
               <div className="hero-actions">
                 <a href="#projects" className="btn btn-primary">
                   {copy.hero.ctaProject}
-                  <ArrowDownRight size={16} />
+                  <ArrowDownRight size={15} />
                 </a>
                 <button type="button" className="btn btn-secondary" onClick={handleCopyEmail}>
-                  {emailCopied ? <Check size={16} /> : <Copy size={16} />}
+                  {emailCopied ? <Check size={15} /> : <Copy size={15} />}
                   {emailCopied ? copy.hero.ctaCopied : copy.hero.ctaCopyEmail}
                 </button>
-              </div>
-
-              <div className="hero-social-row">
                 <a
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="social-mini"
+                  className="icon-btn"
+                  aria-label="GitHub"
+                  title="GitHub"
                 >
-                  <Github size={14} />
-                  @{PROFILE.handle}
+                  <Github size={16} />
                 </a>
                 <a
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="social-mini"
+                  className="icon-btn"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
                 >
-                  <Linkedin size={14} />
-                  LinkedIn
+                  <Linkedin size={16} />
                 </a>
                 <a
                   href={PROFILE.xUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="social-mini"
+                  className="icon-btn"
+                  aria-label="X"
+                  title="X"
                 >
-                  X · {PROFILE.xHandle}
+                  <span className="x-glyph" aria-hidden="true">
+                    𝕏
+                  </span>
                 </a>
               </div>
-
-              <p className="terminal-hint">{copy.hero.ctaTerminalHint}</p>
             </div>
 
             <InteractiveTerminal
@@ -167,6 +146,12 @@ export function App() {
               onChangeLang={setLang}
               onCopyEmail={handleCopyEmail}
             />
+          </div>
+        </section>
+
+        <section className="manifesto-band" aria-label="Statement">
+          <div className="container">
+            <p className="manifesto-text">{copy.manifesto}</p>
           </div>
         </section>
 
@@ -182,8 +167,8 @@ export function App() {
 
       <footer className="footer">
         <div className="container footer-inner">
-          <span>{copy.footer.rights} · {PROFILE.location[lang]}</span>
-          <span>{copy.footer.builtWith}</span>
+          <span>{copy.footer.rights}</span>
+          <span>{copy.footer.stack}</span>
         </div>
       </footer>
     </div>

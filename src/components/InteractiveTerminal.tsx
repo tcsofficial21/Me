@@ -4,7 +4,7 @@ import { Language, PROFILE, UI_COPY } from '../data/content';
 interface TerminalEntry {
   id: number;
   command?: string;
-  kind: 'kv' | 'text' | 'accent' | 'info' | 'error';
+  kind: 'kv' | 'text' | 'accent' | 'error';
   lines?: string[];
   kv?: { key: string; value: string }[];
 }
@@ -19,9 +19,7 @@ const KNOWN_COMMANDS = [
   'help',
   'whoami',
   'slimfile',
-  'projects',
   'skills',
-  'education',
   'contact',
   'email',
   'lang es',
@@ -29,38 +27,24 @@ const KNOWN_COMMANDS = [
   'clear',
 ];
 
-const QUICK_COMMANDS = ['whoami', 'slimfile', 'skills', 'education', 'contact', 'help'];
+const QUICK_COMMANDS = ['slimfile', 'skills', 'contact', 'help'];
 
 function buildInitialEntries(lang: Language): TerminalEntry[] {
   const isEs = lang === 'es';
   return [
     {
       id: 1,
-      command: 'whoami --verbose',
+      command: 'whoami',
       kind: 'kv',
       kv: [
-        { key: isEs ? 'nombre' : 'name', value: 'Paul Cespedes (@tcsofficial21)' },
+        { key: 'user', value: 'Paul Cespedes (@tcsofficial21)' },
         {
-          key: isEs ? 'rol' : 'role',
-          value: isEs
-            ? 'Ing. de Software (5.º ciclo @ UCSUR) · Mobile Dev'
-            : 'Software Eng. Student (5th term @ UCSUR) · Mobile Dev',
+          key: 'edu',
+          value: isEs ? 'Ing. Software · 5.º ciclo @ UCSUR' : 'Software Eng. · 5th Term @ UCSUR',
         },
-        { key: isEs ? 'ubicación' : 'location', value: PROFILE.location[lang] },
-        { key: 'flagship', value: 'SlimFile — React Native 0.88 · Expo SDK 58 (Play Closed Beta)' },
-        { key: 'languages', value: 'TypeScript · Python · C++' },
-        {
-          key: isEs ? 'enfoque' : 'focus',
-          value: isEs
-            ? 'Apps Local-First · Desarrollo con IA · Google Workspace'
-            : 'Local-First Apps · AI-Assisted Dev · Google Workspace',
-        },
+        { key: 'build', value: 'SlimFile (Expo SDK 58 · RN 0.88)' },
+        { key: 'stack', value: 'TS · Python · C++ · AI · Workspace' },
       ],
-    },
-    {
-      id: 2,
-      kind: 'info',
-      lines: [UI_COPY[lang].terminal.bootBanner],
     },
   ];
 }
@@ -72,9 +56,9 @@ export function InteractiveTerminal({
 }: InteractiveTerminalProps) {
   const [entries, setEntries] = useState<TerminalEntry[]>(() => buildInitialEntries(lang));
   const [input, setInput] = useState('');
-  const [history, setHistory] = useState<string[]>(['whoami --verbose']);
+  const [history, setHistory] = useState<string[]>(['whoami']);
   const [historyIndex, setHistoryIndex] = useState<number>(-1);
-  const nextIdRef = useRef(3);
+  const nextIdRef = useRef(2);
   const bodyRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -82,7 +66,7 @@ export function InteractiveTerminal({
 
   useEffect(() => {
     setEntries(buildInitialEntries(lang));
-    nextIdRef.current = 3;
+    nextIdRef.current = 2;
   }, [lang]);
 
   useEffect(() => {
@@ -98,41 +82,24 @@ export function InteractiveTerminal({
     const normalized = trimmed.toLowerCase();
     const id = nextIdRef.current++;
 
-    setHistory((prev) => [trimmed, ...prev.slice(0, 29)]);
+    setHistory((prev) => [trimmed, ...prev.slice(0, 19)]);
     setHistoryIndex(-1);
 
     if (normalized === 'clear' || normalized === 'cls') {
-      setEntries([
-        {
-          id,
-          kind: 'info',
-          lines: [copy.cleared],
-        },
-      ]);
+      setEntries([{ id, kind: 'text', lines: [copy.cleared] }]);
       return;
     }
-
     if (normalized === 'lang en' || normalized === 'en') {
       onChangeLang('en');
       return;
     }
-
     if (normalized === 'lang es' || normalized === 'es') {
       onChangeLang('es');
       return;
     }
-
-    if (normalized === 'email' || normalized === 'copy email') {
+    if (normalized === 'email') {
       onCopyEmail();
-      setEntries((prev) => [
-        ...prev,
-        {
-          id,
-          command: trimmed,
-          kind: 'accent',
-          lines: [copy.copiedEmail],
-        },
-      ]);
+      setEntries((prev) => [...prev, { id, command: trimmed, kind: 'accent', lines: [copy.copiedEmail] }]);
       return;
     }
 
@@ -143,40 +110,11 @@ export function InteractiveTerminal({
         id,
         command: trimmed,
         kind: 'text',
-        lines:
-          lang === 'es'
-            ? [
-                copy.helpIntro,
-                '  whoami      → Perfil resumido y datos clave',
-                '  slimfile    → Detalle técnico del proyecto SlimFile',
-                '  projects    → Lista de proyectos (públicos y privados)',
-                '  skills      → Stack técnico y herramientas',
-                '  education   → Formación en UCSUR y trayectoria',
-                '  contact     → Correo, GitHub, LinkedIn y X',
-                '  email       → Copiar paul.cespedes@icloud.com',
-                '  lang en|es  → Cambiar idioma del portafolio',
-                '  clear       → Limpiar pantalla',
-              ]
-            : [
-                copy.helpIntro,
-                '  whoami      → Profile overview & key facts',
-                '  slimfile    → SlimFile technical architecture summary',
-                '  projects    → List of public & private projects',
-                '  skills      → Technical stack & engineering focus',
-                '  education   → UCSUR Software Engineering background',
-                '  contact     → Email, GitHub, LinkedIn & X links',
-                '  email       → Copy paul.cespedes@icloud.com',
-                '  lang es|en  → Switch portfolio language',
-                '  clear       → Clear terminal output',
-              ],
+        lines: ['whoami  slimfile  skills  contact  email  lang es|en  clear'],
       };
     } else if (normalized.startsWith('whoami')) {
-      nextEntry = {
-        ...buildInitialEntries(lang)[0],
-        id,
-        command: trimmed,
-      };
-    } else if (normalized === 'slimfile' || normalized === 'cat slimfile.md') {
+      nextEntry = { ...buildInitialEntries(lang)[0], id, command: trimmed };
+    } else if (normalized === 'slimfile' || normalized === 'projects' || normalized === 'ls') {
       nextEntry = {
         id,
         command: trimmed,
@@ -184,38 +122,12 @@ export function InteractiveTerminal({
         lines:
           lang === 'es'
             ? [
-                'SlimFile (com.mainswift.slimfile) · Android Play Closed Beta',
-                '• Compresión exacta por peso objetivo (25 KB – 2 MB / custom) en JPEG y WebP (-30%)',
-                '• Comparador táctil Antes/Después con zoom y vista rápida original',
-                '• Escáner y creador de PDF A4 (filtros Color & B&W Escáner, drag-to-reorder)',
-                '• UI Liquid Glass (expo-blur), 6 temas de acento y 100% local-first (EXIF/GPS stripped)',
-                '• Stack: Expo SDK 58 · RN 0.88 · React 19.3 · TS Strict · Jest · EAS Build CNG',
+                'SlimFile · Android Play Closed Beta (100% Local-First)',
+                'JPEG/WebP (-30%) · Comparador táctil · PDF A4 · Liquid Glass',
               ]
             : [
-                'SlimFile (com.mainswift.slimfile) · Android Play Closed Beta',
-                '• Exact target-size compression (25 KB – 2 MB / custom) in JPEG & WebP (-30%)',
-                '• Interactive Before/After comparator with double-tap zoom & press-to-compare',
-                '• A4 PDF scanner & builder (Color & B&W Scanner filters, drag-to-reorder)',
-                '• Liquid Glass UI (expo-blur), 6 accent themes & 100% local-first (EXIF/GPS stripped)',
-                '• Stack: Expo SDK 58 · RN 0.88 · React 19.3 · Strict TS · Jest · EAS Build CNG',
-              ],
-      };
-    } else if (normalized === 'projects' || normalized === 'ls' || normalized === 'ls projects') {
-      nextEntry = {
-        id,
-        command: trimmed,
-        kind: 'text',
-        lines:
-          lang === 'es'
-            ? [
-                'drwxr-xr-x  slimfile/                 [private]  Expo SDK 58 · RN 0.88 · Play Closed Beta',
-                'drwxr-xr-x  tcsofficial21.github.io/  [public]   Portal Privacidad & app-ads.txt (GitHub Pages)',
-                'drwxr-xr-x  ucsur-lab/                [private]  C++ / Python · Algoritmos · Prototipos IA',
-              ]
-            : [
-                'drwxr-xr-x  slimfile/                 [private]  Expo SDK 58 · RN 0.88 · Play Closed Beta',
-                'drwxr-xr-x  tcsofficial21.github.io/  [public]   Privacy Portal & app-ads.txt (GitHub Pages)',
-                'drwxr-xr-x  ucsur-lab/                [private]  C++ / Python · Algorithms · AI Prototypes',
+                'SlimFile · Android Play Closed Beta (100% Local-First)',
+                'JPEG/WebP (-30%) · Touch comparator · A4 PDF · Liquid Glass',
               ],
       };
     } else if (normalized.startsWith('skills') || normalized === 'stack') {
@@ -224,29 +136,10 @@ export function InteractiveTerminal({
         command: trimmed,
         kind: 'kv',
         kv: [
-          { key: 'mobile', value: 'React Native 0.88 · Expo SDK 58 · React 19 · EAS Build' },
-          { key: 'languages', value: 'TypeScript (Strict) · Python · C++ · JS' },
-          { key: 'ai & ops', value: 'AI-Assisted Dev · Google Workspace (expert)' },
-          { key: 'quality', value: 'Local-First · Jest · ESLint · Threat Modeling · UMP' },
+          { key: 'mobile', value: 'React Native · Expo SDK 58 · EAS' },
+          { key: 'lang', value: 'TypeScript · Python · C++' },
+          { key: 'ops', value: 'AI Dev · Google Workspace · Jest' },
         ],
-      };
-    } else if (normalized === 'education' || normalized === 'git log') {
-      nextEntry = {
-        id,
-        command: trimmed,
-        kind: 'text',
-        lines:
-          lang === 'es'
-            ? [
-                '* a94f21c (HEAD -> main) Construyendo SlimFile — Android Closed Beta',
-                '* 7c31e08 (ucsur)        Ingeniería de Software · 5.º ciclo @ UCSUR (Lima, Perú)',
-                '* 4b19d42                Desarrollo con IA & dominio amplio de Google Workspace',
-              ]
-            : [
-                '* a94f21c (HEAD -> main) Building SlimFile — Android Closed Beta',
-                '* 7c31e08 (ucsur)        Software Engineering · 5th Term @ UCSUR (Lima, Peru)',
-                '* 4b19d42                AI-Assisted Engineering & Google Workspace mastery',
-              ],
       };
     } else if (normalized === 'contact') {
       nextEntry = {
@@ -256,9 +149,7 @@ export function InteractiveTerminal({
         kv: [
           { key: 'email', value: PROFILE.email },
           { key: 'github', value: 'github.com/tcsofficial21' },
-          { key: 'linkedin', value: 'linkedin.com/in/paul-cespedes-563152333' },
-          { key: 'x', value: 'x.com/PaulDiego3535' },
-          { key: 'slimfile', value: 'tcsofficial21.github.io' },
+          { key: 'x', value: PROFILE.xHandle },
         ],
       };
     } else {
@@ -266,7 +157,7 @@ export function InteractiveTerminal({
         id,
         command: trimmed,
         kind: 'error',
-        lines: [`zsh: ${trimmed}: ${copy.unknownCommand}`],
+        lines: [`${trimmed}: ${copy.unknownCommand}`],
       };
     }
 
@@ -319,7 +210,6 @@ export function InteractiveTerminal({
           <span className="window-dot dot-green" />
         </div>
         <span className="terminal-title">{copy.title}</span>
-        <span className="badge badge-emerald">zsh</span>
       </div>
 
       <div className="terminal-body" ref={bodyRef} aria-live="polite">
@@ -327,7 +217,7 @@ export function InteractiveTerminal({
           <div key={entry.id} className="term-entry">
             {entry.command && (
               <div className="term-cmd-line">
-                <span className="term-prompt">paul@lima:~$</span>
+                <span className="term-prompt">$</span>
                 <span className="term-cmd-text">{entry.command}</span>
               </div>
             )}
@@ -336,7 +226,7 @@ export function InteractiveTerminal({
               <div className="term-kv-list">
                 {entry.kv.map((row) => (
                   <div key={row.key} className="term-kv">
-                    <span className="term-k">{row.key}:</span>
+                    <span className="term-k">{row.key}</span>
                     <span className="term-v">{row.value}</span>
                   </div>
                 ))}
@@ -371,7 +261,6 @@ export function InteractiveTerminal({
       </form>
 
       <div className="terminal-quickbar" onClick={(e) => e.stopPropagation()}>
-        <span className="quick-label">{copy.quickLabel}</span>
         {QUICK_COMMANDS.map((cmd) => (
           <button
             key={cmd}

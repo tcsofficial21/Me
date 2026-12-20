@@ -12,7 +12,6 @@ export function Header({ lang, onChangeLang }: HeaderProps) {
   const copy = UI_COPY[lang];
 
   const links = [
-    { href: '#top', label: copy.nav.about },
     { href: '#projects', label: copy.nav.projects },
     { href: '#stack', label: copy.nav.stack },
     { href: '#journey', label: copy.nav.journey },
@@ -22,7 +21,7 @@ export function Header({ lang, onChangeLang }: HeaderProps) {
   return (
     <header className="topbar">
       <div className="container topbar-inner">
-        <a href="#top" className="brand" aria-label="Paul Cespedes — Inicio">
+        <a href="#top" className="brand" aria-label="Paul Cespedes">
           <span className="brand-prompt">paul@lima:~$</span>
           <span className="brand-cursor" aria-hidden="true" />
         </a>
