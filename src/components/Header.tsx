@@ -22,7 +22,7 @@ export function Header({ lang, onChangeLang }: HeaderProps) {
     <header className="topbar">
       <div className="container topbar-inner">
         <a href="#top" className="brand" aria-label="Paul Cespedes">
-          <span className="brand-prompt">paul@lima:~$</span>
+          <span className="brand-prompt">PaulCespedes:~$</span>
           <span className="brand-cursor" aria-hidden="true" />
         </a>
 

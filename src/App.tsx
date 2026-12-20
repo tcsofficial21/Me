@@ -68,8 +68,8 @@ export function App() {
                       src={PROFILE.avatarUrl}
                       alt={PROFILE.name}
                       className="hero-avatar"
-                      width={80}
-                      height={80}
+                      width={116}
+                      height={116}
                       loading="eager"
                       decoding="async"
                       onError={() => setAvatarFailed(true)}

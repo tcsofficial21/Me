@@ -43,6 +43,7 @@ export const PROFILE = {
   name: 'Paul Cespedes',
   handle: 'tcsofficial21',
   avatarUrl: './profile.jpg',
+  slimfileIconUrl: './slimfile-icon.jpeg',
   email: 'paul.cespedes@icloud.com',
   githubUrl: 'https://github.com/tcsofficial21',
   linkedinUrl: 'https://www.linkedin.com/in/paul-cespedes-563152333',
@@ -144,7 +145,7 @@ export const UI_COPY: Record<
     },
     manifesto: 'Código tipado, privacidad 100% local y software real en manos de usuarios.',
     terminal: {
-      title: 'paul@lima:~/me',
+      title: 'PaulCespedes:~/me',
       placeholder: 'help, slimfile, skills, contact...',
       unknownCommand: 'comando no encontrado (usa "help")',
       cleared: 'limpio.',
@@ -217,7 +218,7 @@ export const UI_COPY: Record<
     },
     manifesto: 'Typed code, 100% local privacy, and real software shipped to users.',
     terminal: {
-      title: 'paul@lima:~/me',
+      title: 'PaulCespedes:~/me',
       placeholder: 'help, slimfile, skills, contact...',
       unknownCommand: 'command not found (try "help")',
       cleared: 'cleared.',

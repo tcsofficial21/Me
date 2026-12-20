@@ -7,7 +7,6 @@ import {
   Folder,
   FolderOpen,
   Github,
-  Layers,
   ShieldCheck,
 } from 'lucide-react';
 import {
@@ -61,8 +60,16 @@ export function SlimFileWorkbench({ lang }: SlimFileWorkbenchProps) {
             <div className="workbench-headline-row">
               <div className="workbench-title-group">
                 <div className="workbench-title-line">
-                  <span className="slimfile-mark" aria-hidden="true">
-                    <Layers size={18} />
+                  <span className="slimfile-mark">
+                    <img
+                      src={PROFILE.slimfileIconUrl}
+                      alt="SlimFile"
+                      className="slimfile-icon-img"
+                      width={48}
+                      height={48}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </span>
                   <h3 className="workbench-title">SlimFile</h3>
                   <span className="badge badge-emerald">{copy.localBadge}</span>
