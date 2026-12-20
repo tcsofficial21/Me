@@ -7,6 +7,7 @@ import { SkillsMatrix } from './components/SkillsMatrix';
 import { JourneyTimeline } from './components/JourneyTimeline';
 import { ContactSection } from './components/ContactSection';
 import { SplitLetters, TypewriterRoles } from './components/KineticText';
+import { CursorParticles } from './components/CursorParticles';
 import { Language, PROFILE, UI_COPY } from './data/content';
 
 const STORAGE_KEY = 'paul-portfolio-lang';
@@ -52,7 +53,8 @@ export function App() {
   }, []);
 
   return (
-    <div id="top">
+    <div id="top" className="app-shell">
+      <CursorParticles />
       <Header lang={lang} onChangeLang={setLang} />
 
       <main>

@@ -24,9 +24,12 @@
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  /* Apple-style concentric continuous corner radii */
+  --radius-xs: 9px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-icon: 22px;
 }
 
 *,
@@ -87,6 +90,27 @@ button {
 ::-webkit-scrollbar-thumb {
   background: rgba(148, 163, 184, 0.2);
   border-radius: 999px;
+}
+
+/* Shell & Background Canvas Layering */
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+.cursor-particles-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main,
+.footer {
+  position: relative;
+  z-index: 1;
 }
 
 /* Container (Tighter minimalist editorial width) */
@@ -166,7 +190,8 @@ button {
   font-size: 12.5px;
   color: var(--text-secondary);
   padding: 6px 11px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
+  corner-shape: squircle;
   transition: color 0.16s ease, background-color 0.16s ease;
 }
 
@@ -183,10 +208,11 @@ button {
 
 .lang-toggle {
   display: inline-flex;
-  padding: 2px;
+  padding: 3px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
+  corner-shape: squircle;
   font-family: var(--font-mono);
   font-size: 11.5px;
 }
@@ -196,7 +222,8 @@ button {
   background: transparent;
   color: var(--text-muted);
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
+  corner-shape: squircle;
   font-weight: 600;
   transition: all 0.16s ease;
 }
@@ -213,6 +240,7 @@ button {
   width: 34px;
   height: 34px;
   border-radius: var(--radius-sm);
+  corner-shape: squircle;
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   color: var(--text-primary);
@@ -330,7 +358,8 @@ button {
   position: relative;
   width: 80px;
   height: 80px;
-  border-radius: 18px;
+  border-radius: var(--radius-icon);
+  corner-shape: squircle;
   padding: 2px;
   background: linear-gradient(145deg, rgba(52, 211, 153, 0.72), rgba(56, 189, 248, 0.3));
   box-shadow: 0 14px 30px -14px rgba(16, 185, 129, 0.35);
@@ -346,7 +375,8 @@ button {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 16px;
+  border-radius: calc(var(--radius-icon) - 2px);
+  corner-shape: squircle;
   object-fit: cover;
   object-position: 50% 24%;
   background: var(--bg-elevated);
@@ -356,7 +386,8 @@ button {
 .hero-avatar-fallback {
   width: 80px;
   height: 80px;
-  border-radius: 18px;
+  border-radius: var(--radius-icon);
+  corner-shape: squircle;
   border: 1px solid var(--border-accent);
   display: inline-flex;
   align-items: center;
@@ -437,8 +468,9 @@ button {
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 600;
-  padding: 9px 14px;
+  padding: 9px 15px;
   border-radius: var(--radius-sm);
+  corner-shape: squircle;
   border: 1px solid transparent;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
@@ -484,8 +516,10 @@ button {
   width: 38px;
   height: 38px;
   border-radius: var(--radius-sm);
+  corner-shape: squircle;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  background: rgba(12, 17, 24, 0.82);
+  backdrop-filter: blur(8px);
   color: var(--text-secondary);
   transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
 }
@@ -503,9 +537,11 @@ button {
 
 /* Compact Interactive Terminal */
 .terminal-window {
-  background: var(--bg-terminal);
+  background: rgba(9, 13, 20, 0.84);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
+  corner-shape: squircle;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -665,8 +701,9 @@ button {
   color: var(--text-muted);
   background: transparent;
   border: 1px solid var(--border-subtle);
-  border-radius: 5px;
-  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  corner-shape: squircle;
+  padding: 3px 9px;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -722,9 +759,11 @@ button {
 
 /* SlimFile Workbench (Minimalist) */
 .workbench {
-  background: var(--bg-surface);
+  background: rgba(12, 17, 24, 0.84);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+  corner-shape: squircle;
   overflow: hidden;
 }
 
@@ -761,9 +800,10 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  corner-shape: squircle;
   background: linear-gradient(145deg, #10b981, #059669);
   color: #03150e;
 }
@@ -815,7 +855,8 @@ button {
   background: var(--bg-terminal);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  corner-shape: squircle;
+  padding: 10px 13px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -849,6 +890,7 @@ button {
   font-weight: 600;
   padding: 7px 12px;
   border-radius: var(--radius-sm);
+  corner-shape: squircle;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
@@ -879,6 +921,7 @@ button {
   background: var(--bg-terminal);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  corner-shape: squircle;
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
@@ -921,6 +964,7 @@ button {
   background: var(--bg-terminal);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  corner-shape: squircle;
   padding: 10px;
   display: flex;
   flex-direction: column;
@@ -934,7 +978,8 @@ button {
   justify-content: space-between;
   gap: 8px;
   padding: 7px 10px;
-  border-radius: 7px;
+  border-radius: var(--radius-xs);
+  corner-shape: squircle;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
@@ -970,6 +1015,7 @@ button {
   background: var(--bg-terminal);
   border: 1px solid var(--border-accent);
   border-radius: var(--radius-md);
+  corner-shape: squircle;
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -1008,8 +1054,9 @@ button {
   color: var(--text-secondary);
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
-  padding: 3px 8px;
-  border-radius: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-xs);
+  corner-shape: squircle;
 }
 
 /* Stack Table & Commands */
@@ -1017,6 +1064,7 @@ button {
   overflow-x: auto;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  corner-shape: squircle;
   margin-bottom: 14px;
 }
 
@@ -1056,6 +1104,7 @@ button {
   background: var(--bg-terminal);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  corner-shape: squircle;
   padding: 13px 15px;
   display: flex;
   flex-direction: column;
@@ -1083,8 +1132,9 @@ button {
   color: var(--text-secondary);
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
-  border-radius: 5px;
-  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  corner-shape: squircle;
+  padding: 3px 9px;
 }
 
 .cmd-copy-btn:hover {
@@ -1110,8 +1160,10 @@ button {
   gap: 12px;
   padding: 12px 16px;
   border-radius: var(--radius-md);
+  corner-shape: squircle;
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  background: rgba(12, 17, 24, 0.82);
+  backdrop-filter: blur(8px);
   font-family: var(--font-mono);
   font-size: 12.5px;
   color: var(--text-secondary);
@@ -1183,10 +1235,12 @@ button {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text-secondary);
-  background: var(--bg-surface);
+  background: rgba(12, 17, 24, 0.82);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--border-subtle);
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-xs);
+  corner-shape: squircle;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
@@ -1257,9 +1311,11 @@ button {
 }
 
 .git-card {
-  background: var(--bg-surface);
+  background: rgba(12, 17, 24, 0.84);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  corner-shape: squircle;
   padding: 16px 20px;
   display: flex;
   flex-direction: column;
@@ -1319,9 +1375,11 @@ button {
 
 /* Minimal Contact Panel */
 .contact-minimal {
-  background: var(--bg-surface);
+  background: rgba(12, 17, 24, 0.84);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+  corner-shape: squircle;
   padding: 24px 26px;
   display: flex;
   flex-direction: column;
@@ -1383,8 +1441,9 @@ button {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text-secondary);
-  padding: 6px 10px;
+  padding: 6px 11px;
   border-radius: var(--radius-sm);
+  corner-shape: squircle;
   border: 1px solid var(--border-subtle);
   background: var(--bg-terminal);
   transition: border-color 0.16s ease, color 0.16s ease;
