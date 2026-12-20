@@ -271,7 +271,7 @@ main,
 
 .char-mask {
   display: inline-block;
-  overflow: hidden;
+  overflow: clip;
   vertical-align: bottom;
   padding-bottom: 0.06em;
   margin-bottom: -0.06em;
@@ -298,7 +298,7 @@ main,
 
 .scroll-word-mask {
   display: inline-block;
-  overflow: hidden;
+  overflow: clip;
   vertical-align: bottom;
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
@@ -544,7 +544,7 @@ main,
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   corner-shape: squircle;
-  overflow: hidden;
+  overflow: clip;
   display: flex;
   flex-direction: column;
 }
@@ -766,7 +766,7 @@ main,
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   corner-shape: squircle;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .workbench-top {
@@ -806,7 +806,7 @@ main,
   height: 48px;
   border-radius: 13px;
   corner-shape: squircle;
-  overflow: hidden;
+  overflow: clip;
   border: 1px solid var(--border-accent);
   box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.45);
   background: #080d0e;
@@ -1691,22 +1691,22 @@ main,
     .section-cmd {
       animation: cmd-type-wipe linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 24%;
+      animation-range: entry 0% cover 14%;
     }
 
     .scroll-word-inner {
       will-change: transform, opacity, filter;
       animation: word-unmask linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 26%;
+      animation-range: entry 0% cover 18%;
     }
 
     .scroll-word-wrap:nth-child(2) .scroll-word-inner {
-      animation-range: entry 6% cover 32%;
+      animation-range: entry 4% cover 22%;
     }
 
     .scroll-word-wrap:nth-child(n + 3) .scroll-word-inner {
-      animation-range: entry 12% cover 36%;
+      animation-range: entry 8% cover 26%;
     }
 
     .workbench {
@@ -1714,7 +1714,7 @@ main,
       will-change: transform, opacity, filter;
       animation: cinema-3d-panel linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 34%;
+      animation-range: entry 0% cover 20%;
     }
 
     .metric-box {
@@ -1722,19 +1722,19 @@ main,
       will-change: transform, opacity, filter;
       animation: cinema-3d-chip linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 24%;
+      animation-range: entry 0% cover 18%;
     }
 
     .metric-box:nth-child(2) {
-      animation-range: entry 5% cover 29%;
+      animation-range: entry 3% cover 21%;
     }
 
     .metric-box:nth-child(3) {
-      animation-range: entry 10% cover 34%;
+      animation-range: entry 6% cover 24%;
     }
 
     .metric-box:nth-child(4) {
-      animation-range: entry 15% cover 39%;
+      animation-range: entry 9% cover 27%;
     }
 
     .feature-card {
@@ -1742,11 +1742,11 @@ main,
       will-change: transform, opacity, filter;
       animation: cinema-3d-card linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 28%;
+      animation-range: entry 0% cover 22%;
     }
 
     .feature-card:nth-child(even) {
-      animation-range: entry 8% cover 36%;
+      animation-range: entry 4% cover 26%;
     }
 
     .repo-strip {
@@ -1754,7 +1754,7 @@ main,
       will-change: transform, opacity, filter;
       animation: cinema-3d-card linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 30%;
+      animation-range: entry 0% cover 22%;
     }
 
     .skill-row {
@@ -1762,31 +1762,31 @@ main,
       will-change: transform, opacity, filter;
       animation: cinema-3d-card linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 32%;
+      animation-range: entry 0% cover 22%;
     }
 
     .skill-row:nth-child(2) {
-      animation-range: entry 4% cover 36%;
+      animation-range: entry 3% cover 25%;
     }
 
     .skill-row:nth-child(3) {
-      animation-range: entry 8% cover 40%;
+      animation-range: entry 6% cover 28%;
     }
 
     .skill-row:nth-child(4) {
-      animation-range: entry 12% cover 42%;
+      animation-range: entry 9% cover 31%;
     }
 
     .git-timeline::after {
       animation: git-rail-draw linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 65%;
+      animation-range: entry 8% cover 58%;
     }
 
     .git-node {
       animation: git-node-activate linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 28%;
+      animation-range: entry 0% cover 22%;
     }
 
     .git-card {
@@ -1794,7 +1794,7 @@ main,
       will-change: transform, opacity, filter;
       animation: git-commit-3d linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 34%;
+      animation-range: entry 0% cover 24%;
     }
 
     .contact-minimal {
@@ -1802,7 +1802,7 @@ main,
       will-change: transform, opacity, filter;
       animation: cinema-3d-panel linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 92%;
+      animation-range: entry 0% entry 85%;
     }
   }
 }
