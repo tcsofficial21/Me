@@ -279,6 +279,12 @@ export const UI_COPY: Record<
   },
 };
 
+export const SLIMFILE_SCREENSHOTS: { src: string; label: Record<Language, string> }[] = [
+  { src: './slimfile/compress.webp', label: { es: 'Comprimir fotos', en: 'Compress photos' } },
+  { src: './slimfile/pdf.webp', label: { es: 'Crear PDF', en: 'Create PDF' } },
+  { src: './slimfile/history.webp', label: { es: 'Historial', en: 'History' } },
+];
+
 export const SLIMFILE_FEATURES: SlimFileFeature[] = [
   {
     id: 'compression',
