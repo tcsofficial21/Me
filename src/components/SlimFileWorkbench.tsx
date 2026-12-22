@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import {
   Language,
+  localize,
   PROFILE,
   SLIMFILE_ARCH,
   SLIMFILE_COMMANDS,
@@ -193,7 +194,7 @@ export function SlimFileWorkbench({ lang }: SlimFileWorkbenchProps) {
                       {SLIMFILE_STACK_ROWS.map((row) => (
                         <tr key={row.layer.en}>
                           <th scope="row">{row.layer[lang]}</th>
-                          <td>{row.tech}</td>
+                          <td>{localize(row.tech, lang)}</td>
                         </tr>
                       ))}
                     </tbody>

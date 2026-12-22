@@ -1,4 +1,4 @@
-import { Language, SKILL_GROUPS, UI_COPY } from '../data/content';
+import { Language, localize, SKILL_GROUPS, UI_COPY } from '../data/content';
 import { ScrollWords } from './KineticText';
 
 interface SkillsMatrixProps {
@@ -26,11 +26,14 @@ export function SkillsMatrix({ lang }: SkillsMatrixProps) {
                 <h3 className="skill-title">{group.title[lang]}</h3>
               </div>
               <div className="skill-tags">
-                {group.tags.map((tag) => (
-                  <span key={tag} className="skill-tag">
-                    {tag}
-                  </span>
-                ))}
+                {group.tags.map((tag) => {
+                  const label = localize(tag, lang);
+                  return (
+                    <span key={label} className="skill-tag">
+                      {label}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           ))}

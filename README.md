@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./public/profile.jpg" alt="Paul Cespedes" width="112" height="112" style="border-radius: 26px;" />
+<img src="./public/profile.webp" alt="Paul Cespedes" width="112" height="112" style="border-radius: 26px;" />
 
 # Paul Cespedes — Portafolio
 
@@ -47,7 +47,8 @@
 .
 ├── public/
 │   ├── favicon.svg              # Favicon minimalista estilo prompt
-│   ├── profile.jpg              # Foto de perfil (Hero)
+│   ├── og-image.jpg             # Imagen al compartir el enlace (1200×630)
+│   ├── profile.webp             # Foto de perfil (Hero)
 │   └── slimfile-icon.jpeg       # Icono oficial de SlimFile
 └── src/
     ├── App.tsx                  # Layout principal, estado ES/EN y copia de correo
@@ -92,6 +93,8 @@ Es una **SPA 100% estática** (sin backend ni base de datos), lista para publica
 
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
+- **Cloudflare Workers:** `wrangler.jsonc` publica `dist` como archivos estáticos.
+- **`SITE_URL`:** URL pública del sitio (p. ej. `https://tu-dominio.com`). Se usa para `og:image`, `og:url` y `canonical`, que necesitan URLs absolutas. En Vercel y Netlify se detecta sola; en Cloudflare Pages u otros, defínela como variable de entorno del build.
 
 ---
 

@@ -188,11 +188,13 @@ export function InteractiveTerminal({
         setInput(history[nextIdx]);
       }
     } else if (event.key === 'Tab') {
-      event.preventDefault();
+      // Only capture Tab when it completes something; otherwise let focus move on.
       const val = input.trim().toLowerCase();
-      if (!val) return;
+      if (event.shiftKey || !val) return;
       const match = KNOWN_COMMANDS.find((cmd) => cmd.startsWith(val));
-      if (match) setInput(match);
+      if (!match || match === val) return;
+      event.preventDefault();
+      setInput(match);
     }
   };
 
