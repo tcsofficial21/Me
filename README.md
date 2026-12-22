@@ -93,6 +93,7 @@ Es una **SPA 100% estática** (sin backend ni base de datos), lista para publica
 
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
+- **Cloudflare Workers:** `wrangler.jsonc` publica `dist` como archivos estáticos.
 - **`SITE_URL`:** URL pública del sitio (p. ej. `https://tu-dominio.com`). Se usa para `og:image`, `og:url` y `canonical`, que necesitan URLs absolutas. En Vercel y Netlify se detecta sola; en Cloudflare Pages u otros, defínela como variable de entorno del build.
 
 ---
