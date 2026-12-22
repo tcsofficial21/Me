@@ -1,5 +1,12 @@
 export type Language = 'es' | 'en';
 
+/** Plain string when the text is the same in every language. */
+export type LocalizedText = string | Record<Language, string>;
+
+export function localize(text: LocalizedText, lang: Language): string {
+  return typeof text === 'string' ? text : text[lang];
+}
+
 export interface ArchNode {
   id: string;
   name: string;
@@ -20,14 +27,14 @@ export interface SlimFileFeature {
 
 export interface StackRow {
   layer: Record<Language, string>;
-  tech: string;
+  tech: LocalizedText;
 }
 
 export interface SkillGroup {
   id: string;
   index: string;
   title: Record<Language, string>;
-  tags: string[];
+  tags: LocalizedText[];
 }
 
 export interface TimelineCommit {
@@ -42,7 +49,7 @@ export interface TimelineCommit {
 export const PROFILE = {
   name: 'Paul Cespedes',
   handle: 'tcsofficial21',
-  avatarUrl: './profile.jpg',
+  avatarUrl: './profile.webp',
   slimfileIconUrl: './slimfile-icon.jpeg',
   email: 'paul.cespedes@icloud.com',
   githubUrl: 'https://github.com/tcsofficial21',
@@ -425,7 +432,10 @@ export const SLIMFILE_STACK_ROWS: StackRow[] = [
   },
   {
     layer: { es: 'Privacidad', en: 'Privacy' },
-    tech: '100% local · Sin EXIF/GPS · Photo Picker · Google UMP · THREAT-MODEL.md',
+    tech: {
+      es: '100% local · Sin EXIF/GPS · Photo Picker · Google UMP · THREAT-MODEL.md',
+      en: '100% local · No EXIF/GPS · Photo Picker · Google UMP · THREAT-MODEL.md',
+    },
   },
   {
     layer: { es: 'QA & Build', en: 'QA & Build' },
@@ -455,7 +465,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'ai-workspace',
     index: '03',
     title: { es: 'IA & Google Workspace', en: 'AI & Google Workspace' },
-    tags: ['Desarrollo con IA', 'Flujos Agénticos', 'Google Workspace'],
+    tags: [
+      { es: 'Desarrollo con IA', en: 'AI-Assisted Development' },
+      { es: 'Flujos Agénticos', en: 'Agentic Workflows' },
+      'Google Workspace',
+    ],
   },
   {
     id: 'quality',
