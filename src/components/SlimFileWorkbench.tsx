@@ -16,6 +16,7 @@ import {
   SLIMFILE_ARCH,
   SLIMFILE_COMMANDS,
   SLIMFILE_FEATURES,
+  SLIMFILE_SCREENSHOTS,
   SLIMFILE_STACK_ROWS,
   UI_COPY,
 } from '../data/content';
@@ -99,6 +100,22 @@ export function SlimFileWorkbench({ lang }: SlimFileWorkbenchProps) {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className="screens-strip">
+            {SLIMFILE_SCREENSHOTS.map((shot) => (
+              <figure key={shot.src} className="screen-shot">
+                <img
+                  src={shot.src}
+                  alt={`SlimFile · ${shot.label[lang]}`}
+                  width={540}
+                  height={1180}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>{shot.label[lang]}</figcaption>
+              </figure>
+            ))}
           </div>
 
           <div className="workbench-tabs" role="tablist" aria-label="SlimFile details">
