@@ -45,6 +45,11 @@ describe('InteractiveTerminal', () => {
     expect(screen.getByText(/foo: command not found/)).toBeTruthy();
   });
 
+  it('lists every project', async () => {
+    await userEvent.type(input, 'projects{Enter}');
+    expect(screen.getByText(/SlimFile\s+NotePlus\s+Island Survival/)).toBeTruthy();
+  });
+
   it('runs the lang and email commands', async () => {
     await userEvent.type(input, 'lang es{Enter}');
     expect(onChangeLang).toHaveBeenCalledWith('es');

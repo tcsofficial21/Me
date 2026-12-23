@@ -21,6 +21,7 @@ import {
   UI_COPY,
 } from '../data/content';
 import { ScrollWords } from './KineticText';
+import { ScreenshotStrip } from './ScreenshotStrip';
 
 type WorkbenchTab = 'overview' | 'architecture' | 'stack';
 
@@ -102,21 +103,7 @@ export function SlimFileWorkbench({ lang }: SlimFileWorkbenchProps) {
             </div>
           </div>
 
-          <div className="screens-strip">
-            {SLIMFILE_SCREENSHOTS.map((shot) => (
-              <figure key={shot.src} className="screen-shot">
-                <img
-                  src={shot.src}
-                  alt={`SlimFile · ${shot.label[lang]}`}
-                  width={540}
-                  height={1180}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>{shot.label[lang]}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <ScreenshotStrip name="SlimFile" shots={SLIMFILE_SCREENSHOTS} lang={lang} />
 
           <div className="workbench-tabs" role="tablist" aria-label="SlimFile details">
             {(

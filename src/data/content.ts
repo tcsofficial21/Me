@@ -37,6 +37,23 @@ export interface SkillGroup {
   tags: LocalizedText[];
 }
 
+export interface Screenshot {
+  src: string;
+  width: number;
+  height: number;
+  label: Record<Language, string>;
+}
+
+export interface Project {
+  id: string;
+  icon: 'tasks' | 'game';
+  name: LocalizedText;
+  meta: Record<Language, string>;
+  summary: Record<Language, string>;
+  tags: LocalizedText[];
+  screenshots: Screenshot[];
+}
+
 export interface TimelineCommit {
   id: string;
   branch?: string;
@@ -109,6 +126,10 @@ export const UI_COPY: Record<
       publicRepoLabel: string;
       publicRepoDesc: string;
     };
+    moreProjects: {
+      sectionPath: string;
+      sectionTitle: string;
+    };
     stack: {
       sectionPath: string;
       sectionTitle: string;
@@ -139,7 +160,7 @@ export const UI_COPY: Record<
       contact: 'contacto',
     },
     hero: {
-      pill: 'Lima, PE · UCSUR 5.º ciclo',
+      pill: 'Lima, PE · UCSUR, 5.º ciclo en 2027',
       roles: [
         'Mobile Dev · React Native & TypeScript',
         'Creador de SlimFile · Privacidad en dispositivo',
@@ -183,6 +204,10 @@ export const UI_COPY: Record<
       publicRepoLabel: 'tcsofficial21.github.io',
       publicRepoDesc: 'Política de Privacidad y app-ads.txt de SlimFile · Repo público',
     },
+    moreProjects: {
+      sectionPath: '~/projects --more',
+      sectionTitle: 'Más proyectos',
+    },
     stack: {
       sectionPath: '~/stack',
       sectionTitle: 'Stack Técnico',
@@ -212,7 +237,7 @@ export const UI_COPY: Record<
       contact: 'contact',
     },
     hero: {
-      pill: 'Lima, PE · UCSUR 5th Term',
+      pill: 'Lima, PE · UCSUR, 5th term in 2027',
       roles: [
         'Mobile Dev · React Native & TypeScript',
         'Creator of SlimFile · On-device privacy',
@@ -256,6 +281,10 @@ export const UI_COPY: Record<
       publicRepoLabel: 'tcsofficial21.github.io',
       publicRepoDesc: 'SlimFile Privacy Policy & app-ads.txt · Public repo',
     },
+    moreProjects: {
+      sectionPath: '~/projects --more',
+      sectionTitle: 'More projects',
+    },
     stack: {
       sectionPath: '~/stack',
       sectionTitle: 'Tech Stack',
@@ -279,10 +308,25 @@ export const UI_COPY: Record<
   },
 };
 
-export const SLIMFILE_SCREENSHOTS: { src: string; label: Record<Language, string> }[] = [
-  { src: './slimfile/compress.webp', label: { es: 'Comprimir fotos', en: 'Compress photos' } },
-  { src: './slimfile/pdf.webp', label: { es: 'Crear PDF', en: 'Create PDF' } },
-  { src: './slimfile/history.webp', label: { es: 'Historial', en: 'History' } },
+export const SLIMFILE_SCREENSHOTS: Screenshot[] = [
+  {
+    src: './slimfile/compress.webp',
+    width: 540,
+    height: 1180,
+    label: { es: 'Comprimir fotos', en: 'Compress photos' },
+  },
+  {
+    src: './slimfile/pdf.webp',
+    width: 540,
+    height: 1180,
+    label: { es: 'Crear PDF', en: 'Create PDF' },
+  },
+  {
+    src: './slimfile/history.webp',
+    width: 540,
+    height: 1180,
+    label: { es: 'Historial', en: 'History' },
+  },
 ];
 
 export const SLIMFILE_FEATURES: SlimFileFeature[] = [
@@ -454,6 +498,76 @@ export const SLIMFILE_COMMANDS = [
   'npx eas-cli@latest build --platform android --profile production',
 ];
 
+export const MORE_PROJECTS: Project[] = [
+  {
+    id: 'noteplus',
+    icon: 'tasks',
+    name: 'NotePlus',
+    meta: { es: 'iOS y Android · desde ago. 2026', en: 'iOS & Android · since Aug 2026' },
+    summary: {
+      es: 'App de tareas con calendario mensual, semanal y de 24 h, recordatorios locales, tareas recurrentes y respaldo en JSON. En desarrollo.',
+      en: 'Task app with month, week, and 24-hour calendar views, local reminders, recurring tasks, and JSON backups. In development.',
+    },
+    tags: ['React Native', 'Expo SDK 58', 'TypeScript', 'Jest', 'GitHub Actions'],
+    screenshots: [
+      {
+        src: './noteplus/today.webp',
+        width: 540,
+        height: 1087,
+        label: { es: 'Hoy', en: 'Today' },
+      },
+      {
+        src: './noteplus/calendar.webp',
+        width: 540,
+        height: 1087,
+        label: { es: 'Calendario', en: 'Calendar' },
+      },
+      {
+        src: './noteplus/new-list.webp',
+        width: 540,
+        height: 1087,
+        label: { es: 'Nueva lista', en: 'New list' },
+      },
+    ],
+  },
+  {
+    id: 'island-survival',
+    icon: 'game',
+    name: { es: 'Supervivencia en las Islas', en: 'Island Survival' },
+    meta: { es: 'Juego para Android · desde dic. 2026', en: 'Android game · since Dec 2026' },
+    summary: {
+      es: 'Supervivencia sin conexión: recolección, combate, refugios, tormentas y una balsa para escapar. Primera isla en desarrollo.',
+      en: 'Offline survival: gathering, combat, shelters, storms, and a raft to escape on. First island in development.',
+    },
+    tags: [
+      'Godot 4.8',
+      'GDScript',
+      'Android',
+      { es: 'Desarrollo con IA', en: 'AI-Assisted Development' },
+    ],
+    screenshots: [
+      {
+        src: './island-survival/forest.webp',
+        width: 900,
+        height: 483,
+        label: { es: 'Bosque', en: 'Forest' },
+      },
+      {
+        src: './island-survival/raft.webp',
+        width: 900,
+        height: 483,
+        label: { es: 'Construcción de la balsa', en: 'Building the raft' },
+      },
+      {
+        src: './island-survival/rocks.webp',
+        width: 900,
+        height: 483,
+        label: { es: 'Zona rocosa', en: 'Rocky area' },
+      },
+    ],
+  },
+];
+
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'mobile',
@@ -489,7 +603,7 @@ export const TIMELINE_COMMITS: TimelineCommit[] = [
   {
     id: 'slimfile',
     branch: 'HEAD',
-    date: { es: '2026', en: '2026' },
+    date: { es: 'Oct. 2026 – hoy', en: 'Oct 2026 – present' },
     title: { es: 'SlimFile · MainSwift', en: 'SlimFile · MainSwift' },
     org: { es: 'Android · Play Closed Beta', en: 'Android · Play Closed Beta' },
     summary: {
@@ -500,12 +614,12 @@ export const TIMELINE_COMMITS: TimelineCommit[] = [
   {
     id: 'ucsur',
     branch: 'ucsur',
-    date: { es: '5.º Ciclo', en: '5th Term' },
+    date: { es: '2025-1 – hoy', en: '2025 – present' },
     title: { es: 'Ingeniería de Software', en: 'Software Engineering' },
     org: { es: 'UCSUR · Lima, Perú', en: 'UCSUR · Lima, Peru' },
     summary: {
-      es: 'Algoritmos, estructuras de datos (C++, Python) y diseño de arquitectura de software.',
-      en: 'Algorithms, data structures (C++, Python), and software systems architecture.',
+      es: '4 ciclos completados. Algoritmos, estructuras de datos (C++, Python) y diseño de arquitectura de software.',
+      en: '4 terms completed. Algorithms, data structures (C++, Python), and software systems architecture.',
     },
   },
   {
