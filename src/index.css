@@ -1002,6 +1002,47 @@ main,
   line-height: 1.55;
 }
 
+/* More projects */
+.project-card {
+  gap: 12px;
+}
+
+.project-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.project-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  corner-shape: squircle;
+  border: 1px solid var(--border-accent);
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald-bright);
+}
+
+.project-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.project-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.project-tags {
+  margin-top: auto;
+}
+
 /* Architecture Tree */
 .arch-layout {
   display: grid;

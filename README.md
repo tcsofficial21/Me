@@ -20,7 +20,7 @@
 
 ## ✨ Características
 
-- **Diseño minimalista y terminal interactiva (`PaulCespedes:~$`):** estética oscura con acentos esmeralda/cian, esquinas continuas tipo Apple (`corner-shape: squircle` + radios concéntricos) y terminal real con comandos (`whoami`, `slimfile`, `skills`, `contact`, `email`, `lang es|en`, `help`, `clear`), historial (`↑`/`↓`) y autocompletado (`Tab`).
+- **Diseño minimalista y terminal interactiva (`PaulCespedes:~$`):** estética oscura con acentos esmeralda/cian, esquinas continuas tipo Apple (`corner-shape: squircle` + radios concéntricos) y terminal real con comandos (`whoami`, `projects`, `slimfile`, `skills`, `contact`, `email`, `lang es|en`, `help`, `clear`), historial (`↑`/`↓`) y autocompletado (`Tab`).
 - **Partículas interactivas en Canvas 2D (0 dependencias):** puntos luminosos con glow sutil que siguen y orbitan suavemente el cursor con física de resorte, soporte Retina (`devicePixelRatio`), pausa automática en segundo plano y respeto a `prefers-reduced-motion`.
 - **Tipografía cinética y animaciones CSS Scroll-Driven:**
   - Revelado letra por letra en el nombre (`SplitLetters`) y subtítulo tipo máquina de escribir (`TypewriterRoles`).
@@ -62,6 +62,7 @@
         ├── KineticText.tsx      # SplitLetters, ScrollWords y TypewriterRoles
         ├── InteractiveTerminal.tsx
         ├── SlimFileWorkbench.tsx
+        ├── MoreProjects.tsx     # NotePlus y Supervivencia en las Islas
         ├── SkillsMatrix.tsx
         ├── JourneyTimeline.tsx  # Línea de tiempo de la trayectoria
         └── ContactSection.tsx

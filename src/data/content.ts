@@ -37,6 +37,15 @@ export interface SkillGroup {
   tags: LocalizedText[];
 }
 
+export interface Project {
+  id: string;
+  icon: 'tasks' | 'game';
+  name: LocalizedText;
+  meta: Record<Language, string>;
+  summary: Record<Language, string>;
+  tags: LocalizedText[];
+}
+
 export interface TimelineCommit {
   id: string;
   branch?: string;
@@ -108,6 +117,10 @@ export const UI_COPY: Record<
       privacyLinkLabel: string;
       publicRepoLabel: string;
       publicRepoDesc: string;
+    };
+    moreProjects: {
+      sectionPath: string;
+      sectionTitle: string;
     };
     stack: {
       sectionPath: string;
@@ -183,6 +196,10 @@ export const UI_COPY: Record<
       publicRepoLabel: 'tcsofficial21.github.io',
       publicRepoDesc: 'Política de Privacidad y app-ads.txt de SlimFile · Repo público',
     },
+    moreProjects: {
+      sectionPath: '~/projects --more',
+      sectionTitle: 'Más proyectos',
+    },
     stack: {
       sectionPath: '~/stack',
       sectionTitle: 'Stack Técnico',
@@ -255,6 +272,10 @@ export const UI_COPY: Record<
       privacyLinkLabel: 'Privacy',
       publicRepoLabel: 'tcsofficial21.github.io',
       publicRepoDesc: 'SlimFile Privacy Policy & app-ads.txt · Public repo',
+    },
+    moreProjects: {
+      sectionPath: '~/projects --more',
+      sectionTitle: 'More projects',
     },
     stack: {
       sectionPath: '~/stack',
@@ -454,6 +475,31 @@ export const SLIMFILE_COMMANDS = [
   'npx eas-cli@latest build --platform android --profile production',
 ];
 
+export const MORE_PROJECTS: Project[] = [
+  {
+    id: 'noteplus',
+    icon: 'tasks',
+    name: 'NotePlus',
+    meta: { es: 'iOS y Android · desde ago. 2026', en: 'iOS & Android · since Aug 2026' },
+    summary: {
+      es: 'App de tareas con calendario mensual, semanal y de 24 h, recordatorios locales, tareas recurrentes y respaldo en JSON. En desarrollo.',
+      en: 'Task app with month, week, and 24-hour calendar views, local reminders, recurring tasks, and JSON backups. In development.',
+    },
+    tags: ['React Native', 'Expo SDK 58', 'TypeScript', 'Jest', 'GitHub Actions'],
+  },
+  {
+    id: 'island-survival',
+    icon: 'game',
+    name: { es: 'Supervivencia en las Islas', en: 'Island Survival' },
+    meta: { es: 'Juego 2D para Android · dic. 2026', en: '2D Android game · Dec 2026' },
+    summary: {
+      es: 'Supervivencia sin conexión: recolección, combate, refugios, tormentas y una balsa para escapar. Primera isla en desarrollo, aún con arte provisional.',
+      en: 'Offline survival: gathering, combat, shelters, storms, and a raft to escape on. First island in development, still with placeholder art.',
+    },
+    tags: ['Godot 4.8', 'GDScript', 'Android', { es: 'Desarrollo con IA', en: 'AI-Assisted Development' }],
+  },
+];
+
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'mobile',
@@ -489,7 +535,7 @@ export const TIMELINE_COMMITS: TimelineCommit[] = [
   {
     id: 'slimfile',
     branch: 'HEAD',
-    date: { es: '2026', en: '2026' },
+    date: { es: 'Oct. 2026 – hoy', en: 'Oct 2026 – present' },
     title: { es: 'SlimFile · MainSwift', en: 'SlimFile · MainSwift' },
     org: { es: 'Android · Play Closed Beta', en: 'Android · Play Closed Beta' },
     summary: {
@@ -500,7 +546,7 @@ export const TIMELINE_COMMITS: TimelineCommit[] = [
   {
     id: 'ucsur',
     branch: 'ucsur',
-    date: { es: '5.º Ciclo', en: '5th Term' },
+    date: { es: '2025-1 – hoy', en: '2025 – present' },
     title: { es: 'Ingeniería de Software', en: 'Software Engineering' },
     org: { es: 'UCSUR · Lima, Perú', en: 'UCSUR · Lima, Peru' },
     summary: {

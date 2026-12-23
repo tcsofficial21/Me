@@ -1,5 +1,5 @@
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
-import { Language, PROFILE, UI_COPY } from '../data/content';
+import { Language, localize, MORE_PROJECTS, PROFILE, UI_COPY } from '../data/content';
 
 interface TerminalEntry {
   id: number;
@@ -18,6 +18,7 @@ interface InteractiveTerminalProps {
 const KNOWN_COMMANDS = [
   'help',
   'whoami',
+  'projects',
   'slimfile',
   'skills',
   'contact',
@@ -110,11 +111,18 @@ export function InteractiveTerminal({
         id,
         command: trimmed,
         kind: 'text',
-        lines: ['whoami  slimfile  skills  contact  email  lang es|en  clear'],
+        lines: ['whoami  projects  slimfile  skills  contact  email  lang es|en  clear'],
       };
     } else if (normalized.startsWith('whoami')) {
       nextEntry = { ...buildInitialEntries(lang)[0], id, command: trimmed };
-    } else if (normalized === 'slimfile' || normalized === 'projects' || normalized === 'ls') {
+    } else if (normalized === 'projects' || normalized === 'ls') {
+      nextEntry = {
+        id,
+        command: trimmed,
+        kind: 'text',
+        lines: ['SlimFile', ...MORE_PROJECTS.map((project) => localize(project.name, lang))],
+      };
+    } else if (normalized === 'slimfile') {
       nextEntry = {
         id,
         command: trimmed,

@@ -3,6 +3,7 @@ import { ArrowDownRight, Check, Copy, Github, Linkedin } from 'lucide-react';
 import { Header } from './components/Header';
 import { InteractiveTerminal } from './components/InteractiveTerminal';
 import { SlimFileWorkbench } from './components/SlimFileWorkbench';
+import { MoreProjects } from './components/MoreProjects';
 import { SkillsMatrix } from './components/SkillsMatrix';
 import { JourneyTimeline } from './components/JourneyTimeline';
 import { ContactSection } from './components/ContactSection';
@@ -167,6 +168,7 @@ export function App() {
         </section>
 
         <SlimFileWorkbench lang={lang} />
+        <MoreProjects lang={lang} />
         <SkillsMatrix lang={lang} />
         <JourneyTimeline lang={lang} />
         <ContactSection
