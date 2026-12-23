@@ -84,6 +84,10 @@ npm run dev -- --host
 # 3. Compilar para producción
 npm run build
 npm run preview
+
+# 4. Revisar antes de subir cambios (también se ejecuta en GitHub Actions)
+npm run lint
+npm test
 ```
 
 ---
