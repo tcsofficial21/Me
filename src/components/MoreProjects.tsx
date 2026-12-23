@@ -1,6 +1,7 @@
 import { Gamepad2, ListTodo } from 'lucide-react';
 import { Language, localize, MORE_PROJECTS, UI_COPY } from '../data/content';
 import { ScrollWords } from './KineticText';
+import { ScreenshotStrip } from './ScreenshotStrip';
 
 const ICONS = { tasks: ListTodo, game: Gamepad2 };
 
@@ -21,7 +22,7 @@ export function MoreProjects({ lang }: MoreProjectsProps) {
           </h2>
         </div>
 
-        <div className="feature-grid">
+        <div className="project-list">
           {MORE_PROJECTS.map((project) => {
             const Icon = ICONS[project.icon];
             return (
@@ -36,7 +37,7 @@ export function MoreProjects({ lang }: MoreProjectsProps) {
                   </div>
                 </div>
                 <p className="feature-summary">{project.summary[lang]}</p>
-                <div className="skill-tags project-tags">
+                <div className="skill-tags">
                   {project.tags.map((tag) => {
                     const label = localize(tag, lang);
                     return (
@@ -46,6 +47,11 @@ export function MoreProjects({ lang }: MoreProjectsProps) {
                     );
                   })}
                 </div>
+                <ScreenshotStrip
+                  name={localize(project.name, lang)}
+                  shots={project.screenshots}
+                  lang={lang}
+                />
               </article>
             );
           })}

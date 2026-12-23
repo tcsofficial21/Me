@@ -49,7 +49,7 @@
 │   ├── favicon.svg              # Favicon minimalista estilo prompt
 │   ├── og-image.jpg             # Imagen al compartir el enlace (1200×630)
 │   ├── profile.webp             # Foto de perfil (Hero)
-│   ├── slimfile/                # Capturas de la app
+│   ├── slimfile/, noteplus/, island-survival/  # Capturas de los proyectos
 │   └── slimfile-icon.jpeg       # Icono oficial de SlimFile
 └── src/
     ├── App.tsx                  # Layout principal, estado ES/EN y copia de correo
@@ -63,6 +63,7 @@
         ├── InteractiveTerminal.tsx
         ├── SlimFileWorkbench.tsx
         ├── MoreProjects.tsx     # NotePlus y Supervivencia en las Islas
+        ├── ScreenshotStrip.tsx  # Tira de capturas
         ├── SkillsMatrix.tsx
         ├── JourneyTimeline.tsx  # Línea de tiempo de la trayectoria
         └── ContactSection.tsx

@@ -41,7 +41,7 @@ function buildInitialEntries(lang: Language): TerminalEntry[] {
         { key: 'user', value: 'Paul Cespedes (@tcsofficial21)' },
         {
           key: 'edu',
-          value: isEs ? 'Ing. Software · 5.º ciclo @ UCSUR' : 'Software Eng. · 5th Term @ UCSUR',
+          value: isEs ? 'Ing. Software @ UCSUR · desde 2025' : 'Software Eng. @ UCSUR · since 2025',
         },
         { key: 'build', value: 'SlimFile (Expo SDK 58 · RN 0.88)' },
         { key: 'stack', value: 'TS · Python · C++ · AI · Workspace' },

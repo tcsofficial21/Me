@@ -904,6 +904,15 @@ main,
   text-align: center;
 }
 
+.screen-shot.landscape {
+  flex: 1 1 0;
+  min-width: 235px;
+}
+
+.screen-shot.landscape img {
+  border-radius: 14px;
+}
+
 .screen-shot img {
   display: block;
   width: 100%;
@@ -1003,6 +1012,12 @@ main,
 }
 
 /* More projects */
+.project-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
 .project-card {
   gap: 12px;
 }
@@ -1039,8 +1054,9 @@ main,
   color: var(--text-muted);
 }
 
-.project-tags {
-  margin-top: auto;
+.project-card .screens-strip {
+  padding: 8px 0 0;
+  border-top: none;
 }
 
 /* Architecture Tree */

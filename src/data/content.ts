@@ -37,6 +37,13 @@ export interface SkillGroup {
   tags: LocalizedText[];
 }
 
+export interface Screenshot {
+  src: string;
+  width: number;
+  height: number;
+  label: Record<Language, string>;
+}
+
 export interface Project {
   id: string;
   icon: 'tasks' | 'game';
@@ -44,6 +51,7 @@ export interface Project {
   meta: Record<Language, string>;
   summary: Record<Language, string>;
   tags: LocalizedText[];
+  screenshots: Screenshot[];
 }
 
 export interface TimelineCommit {
@@ -152,7 +160,7 @@ export const UI_COPY: Record<
       contact: 'contacto',
     },
     hero: {
-      pill: 'Lima, PE · UCSUR 5.º ciclo',
+      pill: 'Lima, PE · UCSUR, 5.º ciclo en 2027',
       roles: [
         'Mobile Dev · React Native & TypeScript',
         'Creador de SlimFile · Privacidad en dispositivo',
@@ -229,7 +237,7 @@ export const UI_COPY: Record<
       contact: 'contact',
     },
     hero: {
-      pill: 'Lima, PE · UCSUR 5th Term',
+      pill: 'Lima, PE · UCSUR, 5th term in 2027',
       roles: [
         'Mobile Dev · React Native & TypeScript',
         'Creator of SlimFile · On-device privacy',
@@ -300,10 +308,25 @@ export const UI_COPY: Record<
   },
 };
 
-export const SLIMFILE_SCREENSHOTS: { src: string; label: Record<Language, string> }[] = [
-  { src: './slimfile/compress.webp', label: { es: 'Comprimir fotos', en: 'Compress photos' } },
-  { src: './slimfile/pdf.webp', label: { es: 'Crear PDF', en: 'Create PDF' } },
-  { src: './slimfile/history.webp', label: { es: 'Historial', en: 'History' } },
+export const SLIMFILE_SCREENSHOTS: Screenshot[] = [
+  {
+    src: './slimfile/compress.webp',
+    width: 540,
+    height: 1180,
+    label: { es: 'Comprimir fotos', en: 'Compress photos' },
+  },
+  {
+    src: './slimfile/pdf.webp',
+    width: 540,
+    height: 1180,
+    label: { es: 'Crear PDF', en: 'Create PDF' },
+  },
+  {
+    src: './slimfile/history.webp',
+    width: 540,
+    height: 1180,
+    label: { es: 'Historial', en: 'History' },
+  },
 ];
 
 export const SLIMFILE_FEATURES: SlimFileFeature[] = [
@@ -486,17 +509,62 @@ export const MORE_PROJECTS: Project[] = [
       en: 'Task app with month, week, and 24-hour calendar views, local reminders, recurring tasks, and JSON backups. In development.',
     },
     tags: ['React Native', 'Expo SDK 58', 'TypeScript', 'Jest', 'GitHub Actions'],
+    screenshots: [
+      {
+        src: './noteplus/today.webp',
+        width: 540,
+        height: 1087,
+        label: { es: 'Hoy', en: 'Today' },
+      },
+      {
+        src: './noteplus/calendar.webp',
+        width: 540,
+        height: 1087,
+        label: { es: 'Calendario', en: 'Calendar' },
+      },
+      {
+        src: './noteplus/new-list.webp',
+        width: 540,
+        height: 1087,
+        label: { es: 'Nueva lista', en: 'New list' },
+      },
+    ],
   },
   {
     id: 'island-survival',
     icon: 'game',
     name: { es: 'Supervivencia en las Islas', en: 'Island Survival' },
-    meta: { es: 'Juego 2D para Android · dic. 2026', en: '2D Android game · Dec 2026' },
+    meta: { es: 'Juego para Android · desde dic. 2026', en: 'Android game · since Dec 2026' },
     summary: {
-      es: 'Supervivencia sin conexión: recolección, combate, refugios, tormentas y una balsa para escapar. Primera isla en desarrollo, aún con arte provisional.',
-      en: 'Offline survival: gathering, combat, shelters, storms, and a raft to escape on. First island in development, still with placeholder art.',
+      es: 'Supervivencia sin conexión: recolección, combate, refugios, tormentas y una balsa para escapar. Primera isla en desarrollo.',
+      en: 'Offline survival: gathering, combat, shelters, storms, and a raft to escape on. First island in development.',
     },
-    tags: ['Godot 4.8', 'GDScript', 'Android', { es: 'Desarrollo con IA', en: 'AI-Assisted Development' }],
+    tags: [
+      'Godot 4.8',
+      'GDScript',
+      'Android',
+      { es: 'Desarrollo con IA', en: 'AI-Assisted Development' },
+    ],
+    screenshots: [
+      {
+        src: './island-survival/forest.webp',
+        width: 900,
+        height: 483,
+        label: { es: 'Bosque', en: 'Forest' },
+      },
+      {
+        src: './island-survival/raft.webp',
+        width: 900,
+        height: 483,
+        label: { es: 'Construcción de la balsa', en: 'Building the raft' },
+      },
+      {
+        src: './island-survival/rocks.webp',
+        width: 900,
+        height: 483,
+        label: { es: 'Zona rocosa', en: 'Rocky area' },
+      },
+    ],
   },
 ];
 
@@ -510,7 +578,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'languages',
     index: '02',
-    title: { es: 'Lenguajes', en: 'Languages' },
+    title: { es: 'Lenguajes', en: 'Programming' },
     tags: ['TypeScript', 'Python', 'C++', 'JavaScript'],
   },
   {
@@ -528,6 +596,15 @@ export const SKILL_GROUPS: SkillGroup[] = [
     index: '04',
     title: { es: 'Arquitectura & QA', en: 'Architecture & QA' },
     tags: ['Local-First', 'Jest', 'ESLint', 'Threat Modeling', 'Google Play / UMP', 'Git'],
+  },
+  {
+    id: 'spoken-languages',
+    index: '05',
+    title: { es: 'Idiomas', en: 'Spoken languages' },
+    tags: [
+      { es: 'Español', en: 'Spanish' },
+      { es: 'Inglés · A1', en: 'English · A1' },
+    ],
   },
 ];
 
@@ -550,8 +627,8 @@ export const TIMELINE_COMMITS: TimelineCommit[] = [
     title: { es: 'Ingeniería de Software', en: 'Software Engineering' },
     org: { es: 'UCSUR · Lima, Perú', en: 'UCSUR · Lima, Peru' },
     summary: {
-      es: 'Algoritmos, estructuras de datos (C++, Python) y diseño de arquitectura de software.',
-      en: 'Algorithms, data structures (C++, Python), and software systems architecture.',
+      es: '4 ciclos completados. Algoritmos, estructuras de datos (C++, Python) y diseño de arquitectura de software.',
+      en: '4 terms completed. Algorithms, data structures (C++, Python), and software systems architecture.',
     },
   },
   {
