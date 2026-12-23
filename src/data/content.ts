@@ -578,7 +578,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'languages',
     index: '02',
-    title: { es: 'Lenguajes', en: 'Programming' },
+    title: { es: 'Lenguajes', en: 'Languages' },
     tags: ['TypeScript', 'Python', 'C++', 'JavaScript'],
   },
   {
@@ -596,15 +596,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
     index: '04',
     title: { es: 'Arquitectura & QA', en: 'Architecture & QA' },
     tags: ['Local-First', 'Jest', 'ESLint', 'Threat Modeling', 'Google Play / UMP', 'Git'],
-  },
-  {
-    id: 'spoken-languages',
-    index: '05',
-    title: { es: 'Idiomas', en: 'Spoken languages' },
-    tags: [
-      { es: 'Español', en: 'Spanish' },
-      { es: 'Inglés · A1', en: 'English · A1' },
-    ],
   },
 ];
 
