@@ -26,7 +26,7 @@
   - Revelado letra por letra en el nombre (`SplitLetters`) y subtítulo tipo máquina de escribir (`TypewriterRoles`).
   - Barra de progreso de scroll, frase destacada que se ilumina progresivamente, títulos desenmascarados por palabra y entrada cinematográfica en perspectiva 3D + zoom + enfoque (`@supports (animation-timeline: view())`).
 - **Showcase técnico de SlimFile:** icono oficial integrado, pestañas interactivas (*Core*, *Arquitectura* con inspector de módulos, y *Stack & Seguridad* con comandos copiables de QA/EAS).
-- **Bilingüe ES / EN:** cambio instantáneo con persistencia en `localStorage`.
+- **Bilingüe ES / EN:** detecta el idioma del navegador en la primera visita y recuerda la elección en `localStorage`.
 
 ---
 
@@ -63,7 +63,7 @@
         ├── InteractiveTerminal.tsx
         ├── SlimFileWorkbench.tsx
         ├── SkillsMatrix.tsx
-        ├── JourneyTimeline.tsx  # Línea de tiempo estilo git log --oneline
+        ├── JourneyTimeline.tsx  # Línea de tiempo de la trayectoria
         └── ContactSection.tsx
 ```
 
