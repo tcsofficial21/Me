@@ -19,7 +19,11 @@ function getInitialLanguage(): Language {
   } catch {
     // Ignore storage errors
   }
-  return 'es';
+  // First visit: follow the browser's preferred language, falling back to English.
+  const preferred = navigator.languages
+    .map((tag) => tag.slice(0, 2).toLowerCase())
+    .find((code) => code === 'es' || code === 'en');
+  return preferred === 'es' ? 'es' : 'en';
 }
 
 export function App() {
@@ -35,12 +39,17 @@ export function App() {
       lang === 'es'
         ? 'Paul Cespedes — Ing. de Software & Mobile Dev'
         : 'Paul Cespedes — Software Eng. & Mobile Dev';
+  }, [lang]);
+
+  // Only an explicit choice is stored, so a detected language is never locked in.
+  const handleChangeLang = useCallback((next: Language) => {
+    setLang(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, lang);
+      window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Ignore storage errors
     }
-  }, [lang]);
+  }, []);
 
   const handleCopyEmail = useCallback(async () => {
     try {
@@ -55,7 +64,7 @@ export function App() {
   return (
     <div id="top" className="app-shell">
       <CursorParticles />
-      <Header lang={lang} onChangeLang={setLang} />
+      <Header lang={lang} onChangeLang={handleChangeLang} />
 
       <main>
         <section className="hero">
@@ -145,7 +154,7 @@ export function App() {
 
             <InteractiveTerminal
               lang={lang}
-              onChangeLang={setLang}
+              onChangeLang={handleChangeLang}
               onCopyEmail={handleCopyEmail}
             />
           </div>

@@ -41,6 +41,7 @@ export function CursorParticles() {
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let rafId = 0;
+    let lastFrame = 0;
     let particles: DotParticle[] = [];
 
     const pointer = {
@@ -54,10 +55,10 @@ export function CursorParticles() {
 
     const createParticles = () => {
       const isCompact = width < 768;
-      const count = isCompact ? 26 : 52;
+      const count = isCompact ? 14 : 52;
       const next: DotParticle[] = [];
 
-      const cols = isCompact ? 5 : 8;
+      const cols = isCompact ? 3 : 8;
       const rows = Math.ceil(count / cols);
       const cellW = width / cols;
       const cellH = height / rows;
@@ -115,6 +116,8 @@ export function CursorParticles() {
       pointer.glowAlpha += (targetGlow - pointer.glowAlpha) * 0.08;
 
       const influenceRadius = width < 768 ? 220 : 340;
+      // Dimmer on phones, where dots sit right behind the text
+      const intensity = width < 768 ? 0.5 : 1;
 
       // Subtle ambient radial halo tracking the cursor
       if (pointer.glowAlpha > 0.01) {
@@ -190,8 +193,8 @@ export function CursorParticles() {
         // Soft glowing outer halo
         const haloRadius = currentRadius * 4.2;
         const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloRadius);
-        glow.addColorStop(0, `rgba(${p.rgb}, ${glowStrength})`);
-        glow.addColorStop(0.45, `rgba(${p.rgb}, ${glowStrength * 0.32})`);
+        glow.addColorStop(0, `rgba(${p.rgb}, ${glowStrength * intensity})`);
+        glow.addColorStop(0.45, `rgba(${p.rgb}, ${glowStrength * 0.32 * intensity})`);
         glow.addColorStop(1, `rgba(${p.rgb}, 0)`);
         ctx.fillStyle = glow;
         ctx.beginPath();
@@ -199,7 +202,7 @@ export function CursorParticles() {
         ctx.fill();
 
         // Crisp luminous core dot
-        ctx.fillStyle = `rgba(${p.rgb}, ${Math.min(0.98, Math.max(0.18, alpha))})`;
+        ctx.fillStyle = `rgba(${p.rgb}, ${Math.min(0.98, Math.max(0.18, alpha)) * intensity})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, currentRadius, 0, Math.PI * 2);
         ctx.fill();
@@ -207,7 +210,10 @@ export function CursorParticles() {
     };
 
     const tick = (now: number) => {
-      if (!document.hidden && !reducedMotion) {
+      // ~30 fps on phones to save battery
+      const minInterval = width < 768 ? 30 : 0;
+      if (!document.hidden && !reducedMotion && now - lastFrame >= minInterval) {
+        lastFrame = now;
         drawFrame(now, false);
       }
       if (!reducedMotion) {

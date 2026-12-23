@@ -38,7 +38,7 @@ export interface SkillGroup {
 }
 
 export interface TimelineCommit {
-  hash: string;
+  id: string;
   branch?: string;
   date: Record<Language, string>;
   title: Record<Language, string>;
@@ -142,7 +142,7 @@ export const UI_COPY: Record<
       pill: 'Lima, PE · UCSUR 5.º ciclo',
       roles: [
         'Mobile Dev · React Native & TypeScript',
-        'Creador de SlimFile · 100% Local-First',
+        'Creador de SlimFile · Privacidad en dispositivo',
         'Ing. de Software · C++ · Python · IA',
       ],
       lead: 'Desarrollo apps móviles rápidas y privadas en dispositivo, combinando ingeniería de software, IA y Google Workspace.',
@@ -150,7 +150,7 @@ export const UI_COPY: Record<
       ctaCopyEmail: 'Copiar correo',
       ctaCopied: '¡Copiado!',
     },
-    manifesto: 'Código tipado, privacidad 100% local y software real en manos de usuarios.',
+    manifesto: 'Código tipado, fotos que nunca salen de tu dispositivo y software real en manos de usuarios.',
     terminal: {
       title: 'PaulCespedes:~/me',
       placeholder: 'help, slimfile, skills, contact...',
@@ -162,7 +162,7 @@ export const UI_COPY: Record<
       sectionPath: '~/projects',
       sectionTitle: 'SlimFile',
       statusBeta: 'Play Closed Beta',
-      localBadge: '100% Local-First',
+      localBadge: 'Local-First',
       tabs: {
         overview: '01 // Core',
         architecture: '02 // Arquitectura',
@@ -170,9 +170,9 @@ export const UI_COPY: Record<
       },
       slimfileTagline: 'Compresor exacto de fotos y creador de PDF A4 ligero en dispositivo.',
       stats: [
-        { label: 'Proceso', value: '100% Local' },
+        { label: 'Proceso', value: 'En dispositivo' },
         { label: 'WebP', value: '-30% peso' },
-        { label: 'Lote máx.', value: '30 fotos' },
+        { label: 'Lote máx.', value: '10 · 30 con anuncio' },
         { label: 'Runtime', value: 'RN 0.88 · SDK 58' },
       ],
       archSelectedLabel: 'MÓDULO',
@@ -188,7 +188,7 @@ export const UI_COPY: Record<
       sectionTitle: 'Stack Técnico',
     },
     journey: {
-      sectionPath: 'git log --oneline',
+      sectionPath: '~/journey',
       sectionTitle: 'Trayectoria',
     },
     contact: {
@@ -215,7 +215,7 @@ export const UI_COPY: Record<
       pill: 'Lima, PE · UCSUR 5th Term',
       roles: [
         'Mobile Dev · React Native & TypeScript',
-        'Creator of SlimFile · 100% Local-First',
+        'Creator of SlimFile · On-device privacy',
         'Software Eng. · C++ · Python · AI',
       ],
       lead: 'I build fast, privacy-first mobile apps that run on-device, combining software engineering, AI workflows, and Google Workspace.',
@@ -223,7 +223,7 @@ export const UI_COPY: Record<
       ctaCopyEmail: 'Copy email',
       ctaCopied: 'Copied!',
     },
-    manifesto: 'Typed code, 100% local privacy, and real software shipped to users.',
+    manifesto: 'Typed code, photos that never leave your device, and real software shipped to users.',
     terminal: {
       title: 'PaulCespedes:~/me',
       placeholder: 'help, slimfile, skills, contact...',
@@ -235,7 +235,7 @@ export const UI_COPY: Record<
       sectionPath: '~/projects',
       sectionTitle: 'SlimFile',
       statusBeta: 'Play Closed Beta',
-      localBadge: '100% Local-First',
+      localBadge: 'Local-First',
       tabs: {
         overview: '01 // Core',
         architecture: '02 // Architecture',
@@ -243,9 +243,9 @@ export const UI_COPY: Record<
       },
       slimfileTagline: 'Exact target-size photo compressor & lightweight on-device A4 PDF creator.',
       stats: [
-        { label: 'Engine', value: '100% Local' },
+        { label: 'Processing', value: 'On-device' },
         { label: 'WebP', value: '-30% size' },
-        { label: 'Max batch', value: '30 photos' },
+        { label: 'Max batch', value: '10 · 30 with an ad' },
         { label: 'Runtime', value: 'RN 0.88 · SDK 58' },
       ],
       archSelectedLabel: 'MODULE',
@@ -261,7 +261,7 @@ export const UI_COPY: Record<
       sectionTitle: 'Tech Stack',
     },
     journey: {
-      sectionPath: 'git log --oneline',
+      sectionPath: '~/journey',
       sectionTitle: 'Journey',
     },
     contact: {
@@ -294,8 +294,8 @@ export const SLIMFILE_FEATURES: SlimFileFeature[] = [
       en: 'Exact compression',
     },
     summary: {
-      es: 'Peso objetivo dinámico (25 KB – 2 MB o custom), JPEG y WebP (-30%) en lotes de hasta 30 fotos.',
-      en: 'Dynamic size targets (25 KB – 2 MB or custom), JPEG & WebP (-30%) in batches up to 30 photos.',
+      es: 'Peso objetivo dinámico (25 KB – 2 MB o custom), JPEG y WebP (-30%) en lotes de 10 fotos, o hasta 30 viendo un anuncio.',
+      en: 'Dynamic size targets (25 KB – 2 MB or custom), JPEG & WebP (-30%) in batches of 10 photos, or up to 30 by watching an ad.',
     },
   },
   {
@@ -369,8 +369,8 @@ export const SLIMFILE_ARCH: ArchNode[] = [
     depth: 0,
     tag: 'sec',
     summary: {
-      es: 'Aislamiento 100% local, limpieza EXIF/GPS por defecto y permisos mínimos.',
-      en: '100% local isolation, default EXIF/GPS stripping, and least-privilege permissions.',
+      es: 'Procesamiento en dispositivo, limpieza EXIF/GPS por defecto y permisos mínimos.',
+      en: 'On-device processing, default EXIF/GPS stripping, and least-privilege permissions.',
     },
   },
   {
@@ -439,8 +439,8 @@ export const SLIMFILE_STACK_ROWS: StackRow[] = [
   {
     layer: { es: 'Privacidad', en: 'Privacy' },
     tech: {
-      es: '100% local · Sin EXIF/GPS · Photo Picker · Google UMP · THREAT-MODEL.md',
-      en: '100% local · No EXIF/GPS · Photo Picker · Google UMP · THREAT-MODEL.md',
+      es: 'Fotos en dispositivo · Sin EXIF/GPS · Photo Picker · Google UMP · THREAT-MODEL.md',
+      en: 'Photos stay on-device · No EXIF/GPS · Photo Picker · Google UMP · THREAT-MODEL.md',
     },
   },
   {
@@ -487,18 +487,18 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const TIMELINE_COMMITS: TimelineCommit[] = [
   {
-    hash: 'a94f21c',
+    id: 'slimfile',
     branch: 'HEAD',
     date: { es: '2026', en: '2026' },
     title: { es: 'SlimFile · MainSwift', en: 'SlimFile · MainSwift' },
     org: { es: 'Android · Play Closed Beta', en: 'Android · Play Closed Beta' },
     summary: {
-      es: 'App 100% local-first en React Native 0.88 y Expo SDK 58 con Liquid Glass UI y pruebas Jest.',
-      en: '100% local-first app in React Native 0.88 & Expo SDK 58 with Liquid Glass UI and Jest tests.',
+      es: 'App local-first en React Native 0.88 y Expo SDK 58 con Liquid Glass UI y pruebas Jest.',
+      en: 'Local-first app in React Native 0.88 & Expo SDK 58 with Liquid Glass UI and Jest tests.',
     },
   },
   {
-    hash: '7c31e08',
+    id: 'ucsur',
     branch: 'ucsur',
     date: { es: '5.º Ciclo', en: '5th Term' },
     title: { es: 'Ingeniería de Software', en: 'Software Engineering' },
@@ -509,7 +509,7 @@ export const TIMELINE_COMMITS: TimelineCommit[] = [
     },
   },
   {
-    hash: '4b19d42',
+    id: 'ai-workspace',
     date: { es: 'Continuo', en: 'Ongoing' },
     title: { es: 'IA & Google Workspace', en: 'AI & Google Workspace' },
     org: { es: 'Productividad Técnica', en: 'Engineering Workflows' },

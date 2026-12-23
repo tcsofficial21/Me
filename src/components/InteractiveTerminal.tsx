@@ -122,11 +122,11 @@ export function InteractiveTerminal({
         lines:
           lang === 'es'
             ? [
-                'SlimFile · Android Play Closed Beta (100% Local-First)',
+                'SlimFile · Android Play Closed Beta (Local-First)',
                 'JPEG/WebP (-30%) · Comparador táctil · PDF A4 · Liquid Glass',
               ]
             : [
-                'SlimFile · Android Play Closed Beta (100% Local-First)',
+                'SlimFile · Android Play Closed Beta (Local-First)',
                 'JPEG/WebP (-30%) · Touch comparator · A4 PDF · Liquid Glass',
               ],
       };

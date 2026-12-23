@@ -20,11 +20,10 @@ export function JourneyTimeline({ lang }: JourneyTimelineProps) {
 
         <div className="git-timeline">
           {TIMELINE_COMMITS.map((commit) => (
-            <article key={commit.hash} className="git-commit">
+            <article key={commit.id} className="git-commit">
               <span className="git-node" aria-hidden="true" />
               <div className="git-card">
                 <div className="git-meta">
-                  <span className="git-hash">{commit.hash}</span>
                   {commit.branch && <span className="git-branch">{commit.branch}</span>}
                   <span className="git-date">{commit.date[lang]}</span>
                 </div>
