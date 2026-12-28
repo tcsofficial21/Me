@@ -14,7 +14,8 @@ export function SplitLetters({ text, className = '', stepMs = 30 }: SplitLetters
   let charIndex = 0;
 
   return (
-    <span className={`split-letters ${className}`} aria-label={text}>
+    <span className={`split-letters ${className}`}>
+      <span className="sr-only">{text}</span>
       {text.split(' ').map((word, wordIdx, words) => (
         <span key={`${word}-${wordIdx}`} className="split-word" aria-hidden="true">
           {Array.from(word).map((char, idx) => {
@@ -45,7 +46,8 @@ interface ScrollWordsProps {
  */
 export function ScrollWords({ text, className = '' }: ScrollWordsProps) {
   return (
-    <span className={`scroll-words ${className}`} aria-label={text}>
+    <span className={`scroll-words ${className}`}>
+      <span className="sr-only">{text}</span>
       {text.split(' ').map((word, idx, arr) => (
         <span key={`${word}-${idx}`} className="scroll-word-wrap" aria-hidden="true">
           <span className="scroll-word-mask">

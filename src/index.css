@@ -160,6 +160,7 @@ main,
 }
 
 .brand {
+  min-height: 28px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -257,6 +258,19 @@ main,
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+/* Read by screen readers, not shown */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Kinetic Typography */
@@ -698,6 +712,7 @@ main,
 }
 
 .quick-chip {
+  min-height: 28px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text-muted);
@@ -1231,6 +1246,7 @@ main,
 }
 
 .cmd-copy-btn {
+  min-height: 28px;
   display: inline-flex;
   align-items: center;
   gap: 5px;

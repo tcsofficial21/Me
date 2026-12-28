@@ -42,3 +42,23 @@ describe('language', () => {
     expect(screen.queryByText('Flujos Agénticos')).toBeNull();
   });
 });
+
+describe('accessibility', () => {
+  it('exposes the animated titles as readable headings', () => {
+    renderWithBrowserLanguages('es-PE');
+    for (const name of ['Paul Cespedes', 'Más proyectos', 'Stack Técnico', 'Trayectoria']) {
+      expect(screen.getByRole('heading', { name })).toBeTruthy();
+    }
+  });
+
+  it('closes the mobile menu with Escape and returns focus to its button', async () => {
+    renderWithBrowserLanguages('es-PE');
+    const button = screen.getByRole('button', { name: 'Open navigation menu' });
+    await userEvent.click(button);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+
+    await userEvent.keyboard('{Escape}');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(button);
+  });
+});

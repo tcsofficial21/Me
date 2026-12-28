@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Language, UI_COPY } from '../data/content';
 
@@ -9,10 +9,23 @@ interface HeaderProps {
 
 export function Header({ lang, onChangeLang }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const copy = UI_COPY[lang];
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
 
   const links = [
     { href: '#projects', label: copy.nav.projects },
+    { href: '#more-projects', label: copy.nav.moreProjects },
     { href: '#stack', label: copy.nav.stack },
     { href: '#journey', label: copy.nav.journey },
     { href: '#contact', label: copy.nav.contact },
@@ -21,7 +34,7 @@ export function Header({ lang, onChangeLang }: HeaderProps) {
   return (
     <header className="topbar">
       <div className="container topbar-inner">
-        <a href="#top" className="brand" aria-label="Paul Cespedes">
+        <a href="#top" className="brand">
           <span className="brand-prompt">PaulCespedes:~$</span>
           <span className="brand-cursor" aria-hidden="true" />
         </a>
@@ -55,6 +68,7 @@ export function Header({ lang, onChangeLang }: HeaderProps) {
           </div>
 
           <button
+            ref={menuButtonRef}
             type="button"
             className="mobile-menu-btn"
             onClick={() => setMenuOpen((prev) => !prev)}

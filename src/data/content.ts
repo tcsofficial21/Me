@@ -67,7 +67,7 @@ export const PROFILE = {
   name: 'Paul Cespedes',
   handle: 'tcsofficial21',
   avatarUrl: './profile.webp',
-  slimfileIconUrl: './slimfile-icon.jpeg',
+  slimfileIconUrl: './slimfile-icon.webp',
   email: 'paul.cespedes@icloud.com',
   githubUrl: 'https://github.com/tcsofficial21',
   linkedinUrl: 'https://www.linkedin.com/in/paul-cespedes-563152333',
@@ -86,6 +86,7 @@ export const UI_COPY: Record<
   {
     nav: {
       projects: string;
+      moreProjects: string;
       stack: string;
       journey: string;
       contact: string;
@@ -155,6 +156,7 @@ export const UI_COPY: Record<
   es: {
     nav: {
       projects: 'slimfile',
+      moreProjects: 'proyectos',
       stack: 'stack',
       journey: 'log',
       contact: 'contacto',
@@ -232,6 +234,7 @@ export const UI_COPY: Record<
   en: {
     nav: {
       projects: 'slimfile',
+      moreProjects: 'projects',
       stack: 'stack',
       journey: 'log',
       contact: 'contact',
