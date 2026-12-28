@@ -48,11 +48,13 @@
 ├── public/
 │   ├── favicon.svg              # Favicon minimalista estilo prompt
 │   ├── og-image.jpg             # Imagen al compartir el enlace (1200×630)
+│   ├── _headers                 # Caché de Cloudflare para /assets
 │   ├── profile.webp             # Foto de perfil (Hero)
 │   ├── slimfile/, noteplus/, island-survival/  # Capturas de los proyectos
-│   └── slimfile-icon.jpeg       # Icono oficial de SlimFile
+│   └── slimfile-icon.webp       # Icono oficial de SlimFile
 └── src/
     ├── App.tsx                  # Layout principal, estado ES/EN y copia de correo
+    ├── fonts.css                # Fuentes servidas desde el propio sitio
     ├── index.css                # Tokens, squircles Apple, layout y animaciones scroll-driven
     ├── data/
     │   └── content.ts           # Contenido bilingüe centralizado (ES / EN)

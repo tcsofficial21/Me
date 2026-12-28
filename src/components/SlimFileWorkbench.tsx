@@ -213,7 +213,7 @@ export function SlimFileWorkbench({ lang }: SlimFileWorkbenchProps) {
                       {copied ? copy.copiedCmd : copy.copyCmd}
                     </button>
                   </div>
-                  <pre className="cmd-code">
+                  <pre className="cmd-code" tabIndex={0}>
                     {SLIMFILE_COMMANDS.map((cmd) => `$ ${cmd}`).join('\n')}
                   </pre>
                 </div>

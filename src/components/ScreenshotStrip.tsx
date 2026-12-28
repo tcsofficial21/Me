@@ -8,7 +8,7 @@ interface ScreenshotStripProps {
 
 export function ScreenshotStrip({ name, shots, lang }: ScreenshotStripProps) {
   return (
-    <div className="screens-strip">
+    <div className="screens-strip" role="group" aria-label={name} tabIndex={0}>
       {shots.map((shot) => (
         <figure
           key={shot.src}
