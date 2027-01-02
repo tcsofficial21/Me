@@ -48,6 +48,7 @@
 ├── public/
 │   ├── favicon.svg              # Favicon minimalista estilo prompt
 │   ├── og-image.jpg             # Imagen al compartir el enlace (1200×630)
+│   ├── _headers                 # Cabeceras de seguridad para Cloudflare
 │   ├── profile.webp             # Foto de perfil (Hero)
 │   ├── slimfile/, noteplus/, island-survival/  # Capturas de los proyectos
 │   └── slimfile-icon.webp       # Icono oficial de SlimFile
