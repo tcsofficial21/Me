@@ -6,6 +6,8 @@
 
 **Minimalist Developer Portfolio · React 19 + TypeScript + Vite**
 
+### 🔗 [Ver el sitio publicado](https://paul-cespedes.mainswift.workers.dev)
+
 [![React 19](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite 6](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
@@ -26,7 +28,10 @@
   - Revelado letra por letra en el nombre (`SplitLetters`) y subtítulo tipo máquina de escribir (`TypewriterRoles`).
   - Barra de progreso de scroll, frase destacada que se ilumina progresivamente, títulos desenmascarados por palabra y entrada cinematográfica en perspectiva 3D + zoom + enfoque (`@supports (animation-timeline: view())`).
 - **Showcase técnico de SlimFile:** icono oficial integrado, pestañas interactivas (*Core*, *Arquitectura* con inspector de módulos, y *Stack & Seguridad* con comandos copiables de QA/EAS).
+- **Más proyectos:** NotePlus (app de tareas para iOS y Android) y Supervivencia en las Islas (juego para Android en Godot), con capturas y tecnologías.
 - **Bilingüe ES / EN:** detecta el idioma del navegador en la primera visita y recuerda la elección en `localStorage`.
+- **Accesibilidad:** títulos animados legibles para lectores de pantalla, capturas y menú móvil manejables con teclado, y respeto a `prefers-reduced-motion`.
+- **Seguridad y privacidad:** sin cookies, analítica ni recursos de terceros; cabeceras como `Content-Security-Policy` definidas en `public/_headers`.
 
 ---
 
@@ -98,13 +103,12 @@ npm test
 
 ## 🌐 Despliegue
 
-Es una **SPA 100% estática** (sin backend ni base de datos), lista para publicar gratis en **Vercel**, **Cloudflare Pages** o **Netlify**:
+Es una **SPA 100% estática** (sin backend ni base de datos), publicada en **Cloudflare Workers**: https://paul-cespedes.mainswift.workers.dev
 
-- **Build command:** `npm run build`
-- **Output directory:** `dist`
-- **Cloudflare Workers:** `wrangler.jsonc` publica `dist` como archivos estáticos.
-- La URL de producción está en `.env.production`; cámbiala ahí si cambia el dominio.
-- **`SITE_URL`:** URL pública del sitio (p. ej. `https://tu-dominio.com`). Se usa para `og:image`, `og:url` y `canonical`, que necesitan URLs absolutas. En Vercel y Netlify se detecta sola; en Cloudflare Pages u otros, defínela como variable de entorno del build.
+- **Publicación automática:** cada cambio en `main` se compila y se publica solo con Cloudflare Workers Builds. Las demás ramas generan una vista previa.
+- **Configuración:** `wrangler.jsonc` publica la carpeta `dist` y `public/_headers` define las cabeceras de seguridad.
+- **Dominio:** la URL pública está en `SITE_URL`, dentro de `.env.production`. Se usa para `og:image`, `og:url` y `canonical`; cámbiala ahí si cambia el dominio.
+- **Otros servicios:** también funciona en Vercel o Netlify con `npm run build` y la carpeta `dist`, pero allí hay que configurar las cabeceras según cada servicio.
 
 ---
 
